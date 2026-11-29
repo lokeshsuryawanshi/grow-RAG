@@ -6,5 +6,5 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from rag import embedding
 
-embedding.get_model()
+embedding.embed_texts(["warm up"])
 print("embedding model cached")

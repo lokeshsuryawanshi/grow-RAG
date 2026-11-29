@@ -9,6 +9,7 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 CHUNKS_DIR = DATA_DIR / "chunks"
 CHROMA_DIR = DATA_DIR / "chroma"
+MODEL_DIR = ROOT / ".model_cache"
 
 # The ONLY pages that may be ingested (PRD section 4). No link following.
 SOURCES = [
@@ -64,7 +65,7 @@ CHUNK_OVERLAP_CHARS = 150
 CHUNKS_FILE = CHUNKS_DIR / "chunks.jsonl"
 
 # Embedding / vector store
-EMBED_MODEL = "all-MiniLM-L6-v2"
+EMBED_MODEL = "all-MiniLM-L6-v2"  # served through ONNX Runtime
 COLLECTION = "mf_faq"
 
 # Retrieval
