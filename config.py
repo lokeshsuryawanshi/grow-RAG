@@ -1,7 +1,10 @@
 """Central configuration for the HDFC MF FAQ assistant."""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+os.environ.setdefault("HF_HOME", str(ROOT / ".hf_cache"))
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 CHUNKS_DIR = DATA_DIR / "chunks"

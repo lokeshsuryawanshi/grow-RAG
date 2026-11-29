@@ -38,7 +38,9 @@ async function ask(q) {
   const t = document.createElement("div"); t.className = "msg bot";
   t.innerHTML = '<div class="bubble typing">Looking that up…</div>'; messages.append(t); scroll();
   try {
-    const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q }) });
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 45000);
+    const res = await fetch("/api/chat", { signal: ctl.signal, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q }) });
+    clearTimeout(to);
     if (!res.ok) throw new Error(res.status);
     t.remove(); addBot(await res.json());
   } catch {

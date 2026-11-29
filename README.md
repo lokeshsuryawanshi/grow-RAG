@@ -20,3 +20,10 @@ cp .env.example .env   # then set GROQ_API_KEY
 ```
 
 Without `GROQ_API_KEY` the pipeline falls back to returning the top retrieved fact verbatim (extractive), so retrieval can be demoed offline.
+
+## Deploy on Render
+- Build command: `pip install -r requirements.txt && python scripts/warm_model.py`
+- Start command: `uvicorn app.server:app --host 0.0.0.0 --port $PORT`
+- Health check path: `/healthz`
+- Env vars: `PYTHON_VERSION=3.12.8`, `GROQ_API_KEY`, `GROQ_MODEL`
+- Needs at least ~1 GB RAM (PyTorch + embedding model); the 512 MB free plan can run out of memory.

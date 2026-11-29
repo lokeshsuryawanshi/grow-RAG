@@ -32,7 +32,7 @@ def generate(question: str, chunks: list[dict]) -> str:
     from groq import Groq
 
     context = "\n\n".join(f"[{i + 1}] {c['text']}" for i, c in enumerate(chunks))
-    resp = Groq(api_key=key).chat.completions.create(
+    resp = Groq(api_key=key, timeout=20.0, max_retries=1).chat.completions.create(
         model=os.getenv("GROQ_MODEL", config.GROQ_MODEL_DEFAULT),
         temperature=0,
         max_tokens=400,

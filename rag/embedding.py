@@ -20,13 +20,21 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
     return get_model().encode(texts, normalize_embeddings=True, show_progress_bar=False).tolist()
 
 
+@lru_cache(maxsize=1)
 def get_client():
     config.CHROMA_DIR.mkdir(parents=True, exist_ok=True)
     return chromadb.PersistentClient(path=str(config.CHROMA_DIR))
 
 
+@lru_cache(maxsize=1)
 def get_collection():
     return get_client().get_collection(config.COLLECTION)
+
+
+def warm_up() -> None:
+    """Load model + collection and run one query so the first request is fast."""
+    get_collection()
+    embed_texts(["warm up"])
 
 
 def load_chunks() -> list[dict]:
@@ -37,6 +45,7 @@ def load_chunks() -> list[dict]:
 def build_index(chunks: list[dict] | None = None) -> int:
     """Idempotent: drops and rebuilds the collection."""
     chunks = chunks or load_chunks()
+    get_collection.cache_clear()
     client = get_client()
     try:
         client.delete_collection(config.COLLECTION)

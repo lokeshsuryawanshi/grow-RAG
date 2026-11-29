@@ -1,15 +1,23 @@
 """Phase 5: FastAPI server. Stateless; user messages are never logged or stored."""
 from pathlib import Path
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from rag import pipeline
+from rag import embedding, pipeline
 
 STATIC = Path(__file__).parent / "static"
-app = FastAPI(title="HDFC MF FAQ Assistant")
+@asynccontextmanager
+async def lifespan(_):
+    embedding.warm_up()  # load model + index before serving traffic
+    yield
+
+
+app = FastAPI(title="HDFC MF FAQ Assistant", lifespan=lifespan)
 
 EXAMPLES = [
     "What is the exit load of HDFC Mid Cap Fund?",
@@ -30,6 +38,11 @@ def chat(req: ChatRequest) -> dict:
 @app.get("/api/examples")
 def examples() -> list[str]:
     return EXAMPLES
+
+
+@app.get("/healthz")
+def healthz() -> dict:
+    return {"ok": True}
 
 
 @app.get("/")
