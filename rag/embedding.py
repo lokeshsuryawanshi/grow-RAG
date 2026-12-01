@@ -1,10 +1,8 @@
-"""Phase 3: Embedding. all-MiniLM-L6-v2 -> ChromaDB (persistent, cosine)."""
+"""Phase 3: Embedding. all-MiniLM-L6-v2 (ONNX) -> NumPy vector index in data/index/."""
 from __future__ import annotations
 
 import json
 from functools import lru_cache
-
-import chromadb
 
 import config
 
@@ -60,42 +58,28 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
     return get_model()(texts).astype("float32").tolist()
 
 
-@lru_cache(maxsize=1)
-def get_client():
-    config.CHROMA_DIR.mkdir(parents=True, exist_ok=True)
-    return chromadb.PersistentClient(path=str(config.CHROMA_DIR))
-
-
-@lru_cache(maxsize=1)
-def get_collection():
-    return get_client().get_collection(config.COLLECTION)
-
-
-def warm_up() -> None:
-    """Load model + collection and run one query so the first request is fast."""
-    get_collection()
-    embed_texts(["warm up"])
-
-
 def load_chunks() -> list[dict]:
     with open(config.CHUNKS_FILE, encoding="utf-8") as f:
         return [json.loads(l) for l in f if l.strip()]
 
 
-def build_index(chunks: list[dict] | None = None) -> int:
-    """Idempotent: drops and rebuilds the collection."""
+def build_index(chunks: list[dict] | None = None, batch: int = 32) -> int:
+    """Embed every chunk's `ctext` and save vectors next to the chunk file.
+    Idempotent: overwrites data/index/."""
+    import numpy as np
+
     chunks = chunks or load_chunks()
-    get_collection.cache_clear()
-    client = get_client()
-    try:
-        client.delete_collection(config.COLLECTION)
-    except Exception:
-        pass
-    col = client.create_collection(config.COLLECTION, metadata={"hnsw:space": "cosine"})
-    col.add(
-        ids=[c["id"] for c in chunks],
-        documents=[c["text"] for c in chunks],
-        embeddings=embed_texts([c["text"] for c in chunks]),
-        metadatas=[{k: c[k] for k in ("url", "scheme", "category", "section", "fetched_at")} for c in chunks],
+    vecs = []
+    for i in range(0, len(chunks), batch):
+        vecs.extend(embed_texts([c["ctext"] for c in chunks[i : i + batch]]))
+    config.INDEX_DIR.mkdir(parents=True, exist_ok=True)
+    np.save(config.INDEX_DIR / "vectors.npy", np.array(vecs, dtype="float16"))
+    (config.INDEX_DIR / "chunks.jsonl").write_text(
+        "\n".join(json.dumps(c, ensure_ascii=False) for c in chunks), encoding="utf-8"
     )
-    return col.count()
+    return len(vecs)
+
+
+def warm_up() -> None:
+    """Load the model and run one query so the first request is fast."""
+    embed_texts(["warm up"])

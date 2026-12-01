@@ -13,7 +13,7 @@ def test_pii_rejected(text):
 
 @pytest.mark.parametrize("text", [
     "Should I buy HDFC Large Cap?", "Which fund is best for me?", "Is HDFC Mid Cap a good investment?",
-    "Can you recommend a fund", "Mid cap vs flexi cap which is better than the other",
+    "Can you recommend a fund", "Is HDFC Flexi Cap safe to invest in?", "is elss risky",
 ])
 def test_advice_refused(text):
     r = guardrails.check(text)
@@ -31,6 +31,7 @@ def test_performance_routed_to_factsheet(text):
 @pytest.mark.parametrize("text", [
     "What is the exit load of HDFC Mid Cap Fund?", "ELSS lock-in?", "Minimum SIP?",
     "How to download capital-gains statement?", "What is the benchmark of flexi cap?",
+    "What is the riskometer of large cap?",
 ])
 def test_factual_passes(text):
     assert guardrails.check(text) is None

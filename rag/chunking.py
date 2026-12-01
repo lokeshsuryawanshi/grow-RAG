@@ -1,14 +1,13 @@
 """Phase 2: Chunking.
 
-Strategy: structure-aware.
-  1. "Key facts": one small chunk per fact line (sharpest retrieval for lookups
-     like "exit load" / "minimum SIP").
-  2. Page content: split on known section headings (Holdings, Minimum investments,
-     Exit load/stamp duty/tax, Fund management, About, ...), then sentence-split to
-     CHUNK_MAX_CHARS with CHUNK_OVERLAP_CHARS overlap.
-  3. Every chunk is prefixed with the scheme name so scheme-specific queries match.
-Holdings are compacted into a "Top holdings" summary; manager "also manages" lists
-are dropped as noise.
+Strategy: page-aware sentence packing.
+  * A chunk never crosses a PDF page, so every citation can deep-link to #page=N.
+  * Page text is whitespace-normalised, split into sentences and packed up to
+    CHUNK_MAX_CHARS with CHUNK_OVERLAP_CHARS of overlap.
+  * Each chunk carries doc metadata (scheme, doc type, url, page, as_of) and a
+    `ctext` field ("<scheme> | <doc type>: <text>") that is what we embed and index,
+    so scheme-specific queries match.
+  * Performance/return tables are dropped: the assistant must not make performance claims.
 """
 from __future__ import annotations
 
@@ -17,73 +16,24 @@ import re
 
 import config
 
-HEADINGS = {
-    "Holdings (": "Holdings",
-    "Minimum investments": "Minimum investments",
-    "Understand terms": "Glossary",
-    "Exit load, stamp duty and tax": "Exit load, stamp duty and tax",
-    "Fund management": "Fund management",
-    "About": "About the fund and fund house",
-}
-
-
-def split_sections(page_lines: list[str]) -> list[tuple[str, list[str]]]:
-    sections: list[tuple[str, list[str]]] = []
-    name, buf = "Overview", []
-    for line in page_lines:
-        hit = next((v for k, v in HEADINGS.items() if line == k or (k.endswith("(") and line.startswith(k))), None)
-        if hit:
-            if buf:
-                sections.append((name, buf))
-            name, buf = hit, [] if hit != "Holdings" else []
-            if hit == "Holdings":
-                continue
-        buf.append(line)
-    if buf:
-        sections.append((name, buf))
-    return sections
-
-
-def compact_holdings(lines: list[str], top_n: int = 10) -> str:
-    """Rows are [name, sector, instrument, pct] after a 4-line header."""
-    try:
-        start = lines.index("Assets") + 1
-    except ValueError:
-        return ""
-    end = lines.index("See All") if "See All" in lines else len(lines)
-    rows = lines[start:end]
-    items = []
-    for i in range(0, len(rows) - 3, 4):
-        name, sector, _inst, pct = rows[i : i + 4]
-        items.append(f"{name} ({sector}, {pct})")
-    total = len(items)
-    return f"Top {min(top_n, total)} holdings out of {total}: " + "; ".join(items[:top_n]) + "."
-
-
-def clean_management(lines: list[str]) -> list[str]:
-    out, skip = [], False
-    for l in lines:
-        if l == "Also manages these schemes":
-            skip = True
-            continue
-        if skip and re.fullmatch(r"[A-Z]{2}", l):  # next manager's initials
-            skip = False
-        if not skip and l not in ("View details", "- Present"):
-            out.append(l)
-    return out
+PERF_RE = re.compile(
+    r"Scheme Returns|Benchmark Returns|Additional Benchmark|Value of Investment of Rs|"
+    r"Returns \(%\)|Past performance may or may not|Compounded Annualized|CAGR",
+    re.I,
+)
+NUM_RE = re.compile(r"\d+\.\d+")
 
 
 def sentence_split(text: str) -> list[str]:
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    return [s.strip() for s in re.split(r"(?<=[.!?;:])\s+(?=[A-Z0-9(₹•●])", text) if s.strip()]
 
 
 def pack(text: str) -> list[str]:
-    """Pack sentences into <= CHUNK_MAX_CHARS pieces with tail overlap."""
     if len(text) <= config.CHUNK_MAX_CHARS:
         return [text]
     chunks, cur = [], ""
     for s in sentence_split(text):
-        while len(s) > config.CHUNK_MAX_CHARS:  # pathological long sentence
+        while len(s) > config.CHUNK_MAX_CHARS:  # very long run (tables): hard split
             if cur:
                 chunks.append(cur)
                 cur = ""
@@ -91,7 +41,8 @@ def pack(text: str) -> list[str]:
             s = s[config.CHUNK_MAX_CHARS - config.CHUNK_OVERLAP_CHARS :]
         if cur and len(cur) + 1 + len(s) > config.CHUNK_MAX_CHARS:
             chunks.append(cur)
-            cur = cur[-config.CHUNK_OVERLAP_CHARS :].split(" ", 1)[-1] + " " + s
+            tail = cur[-config.CHUNK_OVERLAP_CHARS :]
+            cur = tail.split(" ", 1)[-1] + " " + s
         else:
             cur = f"{cur} {s}".strip()
     if cur:
@@ -99,47 +50,46 @@ def pack(text: str) -> list[str]:
     return chunks
 
 
-def chunk_document(doc: dict, slug: str) -> list[dict]:
-    text = doc["text"]
-    facts_part, _, page_part = text.partition("## Page content\n")
-    facts = [l for l in facts_part.replace("## Key facts\n", "").split("\n") if l.strip()]
-    base = {k: doc[k] for k in ("url", "scheme", "category", "fetched_at")}
+def is_performance(text: str) -> bool:
+    if PERF_RE.search(text):
+        return True
+    return "return" in text.lower() and len(NUM_RE.findall(text)) > 18  # dense returns table
+
+
+def scheme_for(doc: dict, page: int) -> str:
+    """Scheme slug for a chunk. Factsheet pages map to their scheme; others use the doc's."""
+    if doc["scheme"] != "all":
+        return doc["scheme"]
+    for s in config.SCHEMES:
+        if page in s["factsheet_pages"]:
+            return s["slug"]
+    return "all"
+
+
+def chunk_document(doc: dict) -> list[dict]:
     out: list[dict] = []
-
-    def add(section: str, body: str):
-        for j, piece in enumerate(pack(body)):
-            out.append({**base, "id": f"{slug}-{len(out):03d}", "section": section,
-                        "text": f"{doc['scheme']} - {piece}"})
-
-    for f in facts:
-        add("Key facts", f)
-
-    if doc["category"] == "AMC":  # keep AMC summary lines together
-        body = " ".join(l for l in page_part.split("\n") if l)
-        add("AMC summary", body)
-        return out
-
-    for name, lines in split_sections([l for l in page_part.split("\n") if l]):
-        if name == "Holdings":
-            body = compact_holdings(lines)
-        elif name == "Glossary":
-            body = " ".join(lines[1:])  # skip the heading line
-        elif name == "Fund management":
-            body = " ".join(clean_management(lines[1:]))
-        else:
-            body = " ".join(lines[1:] if name != "Overview" else lines)
-        if name == "Minimum investments":
-            body = "Minimum investments: " + " ".join(lines[1:]).replace("Min. for", "| Min. for").lstrip("| ")
-        if body.strip():
-            add(name, body)
+    for pg in doc["pages"]:
+        slug = scheme_for(doc, pg["page"])
+        name = config.SCHEME_BY_SLUG[slug]["name"] if slug in config.SCHEME_BY_SLUG else "HDFC Mutual Fund"
+        body = re.sub(r"\s+", " ", pg["text"]).strip()
+        for piece in pack(body):
+            if len(piece) < 60 or is_performance(piece):
+                continue
+            out.append({
+                "id": f"{doc['id']}-p{pg['page']}-{len(out):03d}",
+                "doc_id": doc["id"], "title": doc["title"], "doc_type": doc["doc_type"],
+                "scheme": slug, "scheme_name": name,
+                "url": doc["url"], "page": pg["page"], "as_of": doc["as_of"],
+                "text": piece,
+                "ctext": f"{name} | {doc['doc_type']}: {piece}",
+            })
     return out
 
 
 def chunk_all() -> list[dict]:
     chunks: list[dict] = []
-    for src in config.SOURCES:
-        doc = json.loads((config.RAW_DIR / f"{src['slug']}.json").read_text(encoding="utf-8"))
-        chunks.extend(chunk_document(doc, src["slug"]))
+    for path in sorted(config.RAW_DIR.glob("*.json")):
+        chunks.extend(chunk_document(json.loads(path.read_text(encoding="utf-8"))))
     return chunks
 
 

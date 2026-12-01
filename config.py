@@ -11,56 +11,34 @@ CHUNKS_DIR = DATA_DIR / "chunks"
 CHROMA_DIR = DATA_DIR / "chroma"
 MODEL_DIR = ROOT / ".model_cache"
 
-# The ONLY pages that may be ingested (PRD section 4). No link following.
-SOURCES = [
-    {
-        "slug": "hdfc-amc-overview",
-        "scheme": "HDFC Mutual Fund (AMC overview)",
-        "category": "AMC",
-        "url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
-        "aliases": ["amc", "hdfc mutual fund", "hdfc amc"],
-    },
-    {
-        "slug": "hdfc-large-cap",
-        "scheme": "HDFC Large Cap Fund Direct Growth",
-        "category": "Large Cap",
-        "url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-        "aliases": ["large cap", "largecap"],
-    },
-    {
-        "slug": "hdfc-flexi-cap",
-        "scheme": "HDFC Flexi Cap Direct Plan Growth",
-        "category": "Flexi Cap",
-        "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-        "aliases": ["flexi cap", "flexicap", "flexi"],
-    },
-    {
-        "slug": "hdfc-elss-tax-saver",
-        "scheme": "HDFC ELSS Tax Saver Fund Direct Plan Growth",
-        "category": "ELSS",
-        "url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-        "aliases": ["elss", "tax saver"],
-    },
-    {
-        "slug": "hdfc-mid-cap",
-        "scheme": "HDFC Mid Cap Fund Direct Growth",
-        "category": "Mid Cap",
-        "url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-        "aliases": ["mid cap", "midcap"],
-    },
-]
+# --- Corpus -----------------------------------------------------------------
+SOURCES_DIR = ROOT / "sources"
+MANIFEST = SOURCES_DIR / "manifest.csv"
+INDEX_DIR = DATA_DIR / "index"
+FACTS_FILE = DATA_DIR / "facts.json"
 
-ALLOWED_URLS = {s["url"] for s in SOURCES}
+# The 4 schemes in scope (Direct plans). `name` is the display name.
+SCHEMES = [
+    {"slug": "large-cap", "name": "HDFC Large Cap Fund", "category": "Large Cap",
+     "aliases": ["large cap", "largecap", "large-cap"], "factsheet_pages": [11, 12]},
+    {"slug": "flexi-cap", "name": "HDFC Flexi Cap Fund", "category": "Flexi Cap",
+     "aliases": ["flexi cap", "flexicap", "flexi", "flexi-cap"], "factsheet_pages": [7, 8]},
+    {"slug": "elss", "name": "HDFC ELSS Tax Saver Fund", "category": "ELSS",
+     "aliases": ["elss", "tax saver", "taxsaver", "tax saving"], "factsheet_pages": [69, 70]},
+    {"slug": "mid-cap", "name": "HDFC Mid Cap Fund", "category": "Mid Cap",
+     "aliases": ["mid cap", "midcap", "mid-cap"], "factsheet_pages": [13, 14]},
+]
+SCHEME_BY_SLUG = {s["slug"]: s for s in SCHEMES}
 
 # Loading
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 )
-REQUEST_TIMEOUT = 30
+REQUEST_TIMEOUT = 60
 
 # Chunking
-CHUNK_MAX_CHARS = 900      # ~220 tokens; fits all-MiniLM-L6-v2's 256-token window
+CHUNK_MAX_CHARS = 900      # ~220 tokens; fits the 256-token embedding window
 CHUNK_OVERLAP_CHARS = 150
 CHUNKS_FILE = CHUNKS_DIR / "chunks.jsonl"
 
@@ -73,7 +51,8 @@ TOP_K = 4
 MIN_SIMILARITY = 0.25      # cosine similarity; below this => "no result"
 
 # Generation
-GROQ_MODEL_DEFAULT = "qwen/qwen3.8-27b"
+LLM_MODEL_DEFAULT = "openai/gpt-oss-120b"     # eval: 30/30, ~0.5 s to first token
+LLM_FALLBACK_MODEL = "openai/gpt-oss-20b"
 MAX_ANSWER_SENTENCES = 3
 
 # Educational / factsheet links used by guardrails (official public pages)

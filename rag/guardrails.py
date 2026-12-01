@@ -24,6 +24,8 @@ ADVICE_PATTERNS = [
     r"\bworth\s+(buying|investing|it)\b",
     r"\bwhich\s+(one\s+)?(fund|scheme|is|are)?\s*(is\s+|are\s+)?(the\s+)?(best|better|top)\b",
     r"\b(best|top|better|safest)\s+(fund|scheme|mutual fund|option|choice)s?\b",
+    r"\b(safe|safer|safest|risky|riskier)\b",
+    r"\b(good|bad|great|worth|wise)\b[^.?]{0,25}\binvest",
     r"\bbetter\s+than\b",
     r"\brecommend\w*\b",
     r"\bsuggest\w*\b",

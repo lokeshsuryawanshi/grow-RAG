@@ -2,32 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Facts-only answers about HDFC Mutual Fund schemes, with a source for every answer.">
 <title>HDFC Mutual Fund FAQ Assistant</title>
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo">●</span> Fund FAQ Assistant <span class="pill">HDFC Mutual Fund</span></div>
-  <button id="newchat" class="ghost" title="Start a new chat">New chat</button>
+  <div class="brand"><span class="logo" aria-hidden="true">●</span> Fund FAQ Assistant <span class="pill">HDFC Mutual Fund</span></div>
+  <button id="newchat" class="ghost" type="button">New chat</button>
 </header>
 
-<main id="chat" aria-live="polite">
+<main id="chat">
   <section id="welcome" class="welcome">
-    <h1>Hi, ask me about HDFC mutual fund schemes</h1>
-    <p class="sub">I answer factual questions — expense ratio, exit load, minimum SIP, lock-in, riskometer, benchmark — from official public pages, with a source for every answer.</p>
+    <h1>Ask me about HDFC mutual fund schemes</h1>
+    <p class="sub">Quick, factual answers on expense ratio, exit load, minimum SIP, lock-in, riskometer and benchmark. Every answer shows its official source.</p>
     <div id="examples" class="examples"></div>
     <p class="note">Facts-only. No investment advice.</p>
+    <p class="scope">Covers HDFC Large Cap, Flexi Cap, ELSS Tax Saver and Mid Cap (Direct plans).</p>
   </section>
-  <div id="messages"></div>
+  <div id="messages" aria-live="polite"></div>
 </main>
 
 <footer class="composer-wrap">
   <form id="form" class="composer" autocomplete="off">
-    <input id="input" type="text" maxlength="500" placeholder="Ask a factual question, e.g. “Exit load of HDFC Mid Cap Fund?”" aria-label="Your question" required>
-    <button id="send" type="submit" aria-label="Send">➤</button>
+    <input id="input" type="text" maxlength="500" placeholder="Ask a factual question…" aria-label="Your question" enterkeyhint="send" required>
+    <button id="send" type="submit" aria-label="Send question">➤</button>
   </form>
-  <p class="disclaimer">Facts-only. No investment advice. Please don't share personal details (PAN, Aadhaar, account numbers, OTPs, emails, phone numbers).</p>
+  <p class="disclaimer">Facts-only. No investment advice. Please don't share personal details (PAN, Aadhaar, account numbers, OTPs, emails or phone numbers).</p>
 </footer>
 <script src="/static/app.js"></script>
 </body>

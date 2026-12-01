@@ -5,5 +5,8 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 *.pdf
-.hf_cache/
 .model_cache/
+.hf_cache/
+data/raw/
+data/chroma/
+sources/hdfc-pdf/

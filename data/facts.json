@@ -1,0 +1,202 @@
+{
+  "large-cap": {
+    "expense_ratio": {
+      "value": "0.99",
+      "source": "HDFC Large Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "min_sip": {
+      "value": "100",
+      "source": "HDFC Large Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "riskometer": {
+      "value": "Very High",
+      "source": "HDFC Large Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "lock_in": {
+      "value": "none",
+      "source": "HDFC Large Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "exit_load": {
+      "value": "1% if units are redeemed or switched out within 1 year of allotment, and nil after that",
+      "source": "HDFC Large Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "entry_load": {
+      "value": "none",
+      "source": "HDFC Large Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "fund_manager": {
+      "value": "Rahul Baijal (since July 29, 2022), Bhagyesh Kagalkar (Gold/Silver Instruments) (since August 26,2026)",
+      "source": "HDFC Large Cap Fund - Fund Facts",
+      "url": "https://files.hdfcfund.com/s3fs-public/Others/2026-11/Fund%20Facts%20-%20HDFC%20Large%20Cap%20Fund.pdf#page=2",
+      "as_of": "2026-10-31"
+    },
+    "benchmark": {
+      "value": "NIFTY 100 Total Returns Index (TRI)",
+      "source": "HDFC Large Cap Fund - Fund Facts",
+      "url": "https://files.hdfcfund.com/s3fs-public/Others/2026-11/Fund%20Facts%20-%20HDFC%20Large%20Cap%20Fund.pdf#page=2",
+      "as_of": "2026-10-31"
+    }
+  },
+  "flexi-cap": {
+    "expense_ratio": {
+      "value": "0.74",
+      "source": "HDFC Flexi Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "min_sip": {
+      "value": "100",
+      "source": "HDFC Flexi Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "riskometer": {
+      "value": "Very High",
+      "source": "HDFC Flexi Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "lock_in": {
+      "value": "none",
+      "source": "HDFC Flexi Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "exit_load": {
+      "value": "1% if units are redeemed or switched out within 1 year of allotment, and nil after that",
+      "source": "HDFC Flexi Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "entry_load": {
+      "value": "none",
+      "source": "HDFC Flexi Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "fund_manager": {
+      "value": "Amit Ganatra (since February 01, 2026), Bhagyesh Kagalkar (Gold/Silver Instruments) (since August 26,2026)",
+      "source": "HDFC Flexi Cap Fund - Fund Facts",
+      "url": "https://files.hdfcfund.com/s3fs-public/Others/2026-11/Fund%20Facts%20-%20HDFC%20Flexi%20Cap%20Fund.pdf#page=2",
+      "as_of": "2026-10-31"
+    },
+    "benchmark": {
+      "value": "NIFTY 500 Index (TRI)",
+      "source": "HDFC Flexi Cap Fund - Fund Facts",
+      "url": "https://files.hdfcfund.com/s3fs-public/Others/2026-11/Fund%20Facts%20-%20HDFC%20Flexi%20Cap%20Fund.pdf#page=2",
+      "as_of": "2026-10-31"
+    }
+  },
+  "elss": {
+    "expense_ratio": {
+      "value": "1.18",
+      "source": "HDFC ELSS Tax Saver Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "min_sip": {
+      "value": "500",
+      "source": "HDFC ELSS Tax Saver Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "riskometer": {
+      "value": "Very High",
+      "source": "HDFC ELSS Tax Saver Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "lock_in": {
+      "value": "3 years",
+      "source": "HDFC ELSS Tax Saver Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "exit_load": {
+      "value": "Nil (no exit load is charged)",
+      "source": "HDFC ELSS Tax Saver Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "entry_load": {
+      "value": "none",
+      "source": "HDFC ELSS Tax Saver Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "fund_manager": {
+      "value": "Amar Kalkundrikar (since December 08, 2025)",
+      "source": "HDFC ELSS Tax Saver Fund - Fund Facts",
+      "url": "https://files.hdfcfund.com/s3fs-public/Others/2026-11/Fund%20Facts%20-%20HDFC%20ELSS%20-%20Tax%20Saver%20Fund.pdf#page=2",
+      "as_of": "2026-10-31"
+    },
+    "benchmark": {
+      "value": "NIFTY 500 Index (TRI)",
+      "source": "HDFC ELSS Tax Saver Fund - Fund Facts",
+      "url": "https://files.hdfcfund.com/s3fs-public/Others/2026-11/Fund%20Facts%20-%20HDFC%20ELSS%20-%20Tax%20Saver%20Fund.pdf#page=2",
+      "as_of": "2026-10-31"
+    }
+  },
+  "mid-cap": {
+    "expense_ratio": {
+      "value": "0.73",
+      "source": "HDFC Mid Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "min_sip": {
+      "value": "100",
+      "source": "HDFC Mid Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "riskometer": {
+      "value": "Very High",
+      "source": "HDFC Mid Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "lock_in": {
+      "value": "none",
+      "source": "HDFC Mid Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "exit_load": {
+      "value": "1% if units are redeemed or switched out within 1 year of allotment, and nil after that",
+      "source": "HDFC Mid Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "entry_load": {
+      "value": "none",
+      "source": "HDFC Mid Cap Fund (Direct) - scheme page",
+      "url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct",
+      "as_of": "2026-12-01"
+    },
+    "fund_manager": {
+      "value": "Chirag Setalvad (since June 25, 2007), Bhagyesh Kagalkar (Gold/Silver Instruments) (since August 26,2026)",
+      "source": "HDFC Mid Cap Fund - Fund Facts",
+      "url": "https://files.hdfcfund.com/s3fs-public/Others/2026-10/Fund%20Facts%20-%20HDFC%20Mid%20Cap%20Fund.pdf#page=2",
+      "as_of": "2026-10-31"
+    },
+    "benchmark": {
+      "value": "NIFTY MIDCAP 150 (TRI)",
+      "source": "HDFC Mid Cap Fund - Fund Facts",
+      "url": "https://files.hdfcfund.com/s3fs-public/Others/2026-10/Fund%20Facts%20-%20HDFC%20Mid%20Cap%20Fund.pdf#page=2",
+      "as_of": "2026-10-31"
+    }
+  }
+}

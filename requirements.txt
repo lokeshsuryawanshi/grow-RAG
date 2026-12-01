@@ -1,9 +1,13 @@
-requests
-beautifulsoup4
-chromadb
+numpy
+pypdf
+rank_bm25
+onnxruntime
+tokenizers
+huggingface_hub
 groq
 fastapi
 uvicorn
 python-dotenv
 pytest
 httpx
+requests
