@@ -1,13 +1,9 @@
+# Runtime only (what Vercel / Render install). Build and test tools are in requirements-build.txt.
 numpy
-pypdf
 rank_bm25
 onnxruntime
 tokenizers
-huggingface_hub
 groq
 fastapi
 uvicorn
 python-dotenv
-pytest
-httpx
-requests

@@ -48,7 +48,8 @@ def _client():
         raise MissingKeyError("GROQ_API_KEY is not set")
     from groq import Groq
 
-    return Groq(api_key=key, timeout=20.0, max_retries=1)
+    # max_retries=0: on a rate limit (429) switch to the fallback model at once instead of waiting for a retry
+    return Groq(api_key=key, timeout=20.0, max_retries=0)
 
 
 def build_messages(question: str, chunks: list[dict]) -> list[dict]:

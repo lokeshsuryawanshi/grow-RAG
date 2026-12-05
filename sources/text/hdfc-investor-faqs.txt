@@ -1,0 +1,89 @@
+# HDFC Mutual Fund investor FAQs. Text copied from four official FAQ pages on 2026-12-05 (the page for each block is in its @url line).
+# Block format: blank line between blocks; @url overrides the document URL for that block.
+
+@url=https://www.hdfcfund.com/services/faqs/subscription-related-faqs
+Q: What is Net Asset Value (NAV) of a scheme?
+A: The Net Asset Value (NAV) of a mutual fund scheme applies to the units of that scheme. It is defined as the market value, in Rupees, of one unit of that Mutual Fund Scheme. It is simply the unit's share of the market value of the scheme's holdings of assets. NAV is calculated and published as per regulations. Investors can use the NAV to purchase, redeem or track value of units in a Mutual Fund. For example, if the value of all the securities in a scheme is Rs. 10,000 and the total number of units issued is 1,000, the NAV per unit will be 10,000/1,000 = Rs. 10.
+
+@url=https://www.hdfcfund.com/services/faqs/subscription-related-faqs
+Q: How can I purchase units of HDFC Mutual Fund?
+A: There are three options for purchasing units of HDFC Mutual Fund: (1) directly by submitting physical transactions to the fund house, (2) through the stock exchange platform, (3) through the internet / online transacting facility.
+1. Directly by submitting physical transactions to the fund house: you may procure an application form from your investment advisor or from any of the official points of acceptance. Alternatively, you may download it from www.hdfcfund.com. For more details about the schemes, investor's rights and services, risk factors, etc., refer to the Scheme Information Document (SID) and Statement of Additional Information (SAI) before investing. You can obtain these documents along with the Key Information Memorandum (KIM) and application form. Attach a cheque for the amount you would like to invest. The name and account number of the sole/first unit holder should be printed on the cheque. The completed application can be submitted at any of the official points of acceptance.
+2. Through the stock exchange platform: HDFC Mutual Fund offers HDFCMFOnline and HDFCMFMobile, through which you can transact from anywhere and at any time. Investors can also approach a trading member of BSE or NSE registered with the stock exchange as a participant (who is also registered with AMFI as a Mutual Fund Advisor and with HDFC MF) to transact through stock exchange platforms.
+3. Through the internet / online transacting facility: HDFC Mutual Fund offers HDFCMFOnline and HDFCMFMobile, through which you can transact from anywhere and at any time.
+
+@url=https://www.hdfcfund.com/services/faqs/redemption-related-faqs
+Q: What is the procedure for redemption?
+A: In case you wish to redeem from any of the open ended schemes of HDFC Mutual Fund, you may do so on any business day. You need to complete a transaction slip, which you can download from the website or detach from the end of your account statement. The application can be submitted at any of the official points of acceptance of transactions. Alternatively, you may also redeem using HDFCMFOnline and HDFCMFMobile.
+
+@url=https://www.hdfcfund.com/services/faqs/redemption-related-faqs
+Q: What is the value of my investments?
+A: You can calculate the approximate value of your investments by multiplying the number of units you hold on a particular date with that day's NAV of that particular scheme. For example, if you hold 1,000 units of a scheme and the NAV of that scheme for that day is Rs. 102.4730, multiply the number of units with the NAV of that day (1,000 * Rs. 102.4730) to get the value of your investment, Rs. 102,473.00.
+
+@url=https://www.hdfcfund.com/services/faqs/redemption-related-faqs
+Q: How much money will I receive if I redeem my money today?
+A: You can calculate the approximate value by multiplying the number of units you hold in a scheme with the latest NAV of that scheme. But the same is subject to: exit load, if any; the 'Applicable NAV', i.e. the NAV that depends on the day and time when you submit your redemption request (for example, if you submit your redemption before the cut-off time on a 'Business Day' as defined in the Scheme Information Document, you are entitled to the NAV of the same day); and Securities Transaction Tax (STT), if applicable.
+
+@url=https://www.hdfcfund.com/services/faqs/redemption-related-faqs
+Q: Will I have to bear any load / charges on redemption?
+A: If the scheme in which you have invested has any 'Exit Load', the same will be deducted from the 'Applicable NAV' per unit.
+
+@url=https://www.hdfcfund.com/services/faqs/redemption-related-faqs
+Q: How will I receive my redemption proceeds?
+A: The redemption proceeds are paid via one of the following modes, depending on the investor's bank, the completeness and accuracy of the bank details provided, and location. Direct credit through RTGS / NEFT: redemption proceeds are directly credited to the investor's bank account where HDFC Mutual Fund has the complete core banking account number of the investor, the investor has provided the IFSC code, and that bank and branch has been enabled for RTGS / NEFT. Cheque: in other cases, where complete bank details are not available, cheques are sent to the investors.
+
+@url=https://www.hdfcfund.com/services/faqs/switch-related-faqs
+Q: Can I switch between schemes / investment options / plans? If yes, how?
+A: Yes, you can switch between schemes / investment options / plans. You need to fill in a transaction slip, which you can download from the website or detach from the bottom of your account statement. It can be submitted at any of the official points of acceptance of transactions. Alternatively, you can switch using the HDFCMFOnline and HDFCMFMobile platforms.
+
+@url=https://www.hdfcfund.com/services/faqs/switch-related-faqs
+Q: Is there any load on switching?
+A: A switch from one scheme to the other is treated as a redemption from the scheme from which it is switched out and a purchase into the scheme into which it is being switched. Thus you will be liable for any applicable entry load or exit load.
+
+@url=https://www.hdfcfund.com/services/faqs/switch-related-faqs
+Q: How do I apply for a Systematic Investment Plan (SIP)?
+A: First time investors can attach, along with the mutual fund application form, an SIP Enrolment form. The SIP enrolment form is usually submitted along with an auto-debit form. First time resident individual investors with mode of holding as single can directly create a folio and start investing online on HDFCMFOnline and HDFCMFMobile. Existing investors can fill the SIP enrolment form mentioning the folio number and submit it along with the auto-debit form. If you are an existing investor with online transaction facility, you can log on to www.hdfcfund.com and apply for an SIP.
+
+@url=https://www.hdfcfund.com/services/faqs/introduction-direct-plan
+Q: What is a "Direct Plan"?
+A: SEBI directed Mutual Funds / AMCs vide SEBI Circular no. CIR/IMD/DF/21/2012 dated September 13, 2012 to provide a separate plan for direct investments, i.e. investments not routed through a distributor, in existing as well as new schemes. Hence HDFC Mutual Fund launched separate plans under existing open-ended schemes for direct investments called "Direct Plan" with effect from January 1, 2013.
+
+@url=https://www.hdfcfund.com/services/faqs/introduction-direct-plan
+Q: Who can apply under the Direct Plan?
+A: Investments under the Direct Plan are open to all categories of investors who choose to invest without routing the transaction via a distributor.
+
+@url=https://www.hdfcfund.com/services/faqs/introduction-direct-plan
+Q: What is the difference between the "Existing Plan" (Regular Plan) and the "Direct Plan"?
+A: The "Direct Plan" has a lower expense ratio as compared to existing plans in the same schemes, as there is no commission to be paid to the distributor under this plan.
+
+@url=https://www.hdfcfund.com/services/faqs/introduction-direct-plan
+Q: Is there a difference in the NAVs between the Direct and the Existing Plan?
+A: Yes. Since there is a difference in the expenses charged by the Direct and Existing Plans under every scheme, there will be a difference in the NAVs for both these Plans.
+
+@url=https://www.hdfcfund.com/services/faqs/introduction-direct-plan
+Q: Will the scheme portfolio or characteristics change in the "Direct Plan"?
+A: No, the scheme portfolio will be the same for both the "Existing Plan" and the "Direct Plan". Scheme characteristics such as Investment Objective, Asset Allocation Pattern, Investment Strategy, risk factors, facilities offered and terms and conditions including load structure will also be the same.
+
+@url=https://www.hdfcfund.com/services/faqs/introduction-direct-plan
+Q: Which modes are available for investing into Direct Plans?
+A: Investments under Direct Plans can be made through various modes offered by HDFC Mutual Fund for investing directly, except stock exchange platform(s) and any other platform(s) where investors' applications for subscription of units are routed through distributors.
+
+@url=https://www.hdfcfund.com/services/faqs/introduction-direct-plan
+Q: How can I invest in "Direct Plan"?
+A: Investors subscribing under Direct Plan of any scheme have to indicate the Scheme / Plan name in the application followed by "Direct Plan". Additionally, investors should mention "Direct" in the ARN column of the application form.
+
+@url=https://www.hdfcfund.com/services/faqs/introduction-direct-plan
+Q: Can I invest in the Direct Plan through the stock exchange platforms (BSE StAR or NSE MFSS)?
+A: Since the stock exchange platforms necessitate routing transactions through distributors, these platforms cannot be used for investing in the direct plans. However, investors holding units in the demat mode can redeem units in these plans from their demat account using the stock exchange platforms.
+
+@url=https://www.hdfcfund.com/services/faqs/introduction-direct-plan
+Q: Will exit load be charged if I switch my investments from "Existing Plan" to "Direct Plan" and vice versa?
+A: For investments which were routed through a distributor, any switch-out of these units from Existing Plan to Direct Plan of the same / other Scheme / Plan is subject to the applicable exit load, if any. For investments which were made directly, i.e. without any distributor code, exit load is not levied on switch-out of units from Existing Plan to Direct Plan of the same Scheme / Plan. No exit load is levied in case of a switch of units from Direct Plan to Existing Plan of the same Scheme / Plan. However, any switch-out or redemption of such investment from the Existing Plan is subject to exit load based on the original date of investment in the Direct Plan.
+
+@url=https://www.hdfcfund.com/services/faqs/introduction-direct-plan
+Q: Why are my existing investments not automatically transferred to the Direct Plan?
+A: Existing investments cannot be transferred automatically to the Direct Plan, since plans are available for fresh / new investments only. Existing investments continue to be a part of the existing scheme and you can switch them into the Direct Plan. Such switches may entail exit load / tax consequences which need to be considered and understood before proceeding.
+
+@url=https://www.hdfcfund.com/services/faqs/introduction-direct-plan
+Q: Can a distributor code be used for investments in the Direct Plan?
+A: No. Investments made under the Direct Plan cannot be routed through a distributor code.

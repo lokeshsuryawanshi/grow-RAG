@@ -32,6 +32,14 @@ FACT_KEYWORDS = {
 GENERIC_SCHEME_WORDS = re.compile(
     r"\b(nav|aum|fund size|holdings?|lumpsum|lump sum|minimum|plans?|options?|objective|stamp duty|cut[- ]?off)\b", re.I
 )
+# Asking for a part of the expense ratio (or the Regular plan) needs the TER report, not the one-number fact.
+COMPONENT_RE = re.compile(r"brokerage|statutory|levies|\bgst\b|base expense|transaction cost|breakdown|components?|regular plan", re.I)
+# Documents that are about mutual funds in general, not one scheme.
+GENERAL_DOCS = {"SEBI circular", "AMFI FAQ", "FAQ page", "Service page", "Registrar page"}
+GENERAL_MIN_SCORE = 0.5          # a general-document passage this similar (among the top 3) settles it
+REGULATOR_DOCS = {"SEBI circular", "AMFI FAQ"}
+REGULATOR_MIN_SCORE = 0.35       # regulator wording is formal, so its passages score lower for plain questions
+FOLLOWUP_RE = re.compile(r"^(and|also|what about|how about|same for|then)\b", re.I)
 LAST_UPDATED_FMT = "%d %b %Y"
 EDU = guardrails.LINK_EDU
 
@@ -129,8 +137,29 @@ def _meta_for(top: dict, slugs: list[str], last_scheme: str | None) -> dict:
     return _event("answer", citation, top["as_of"], scheme, source="rag", snippet=snippet)
 
 
-def _rag(question: str, slugs: list[str], last_scheme: str | None) -> Iterator[dict]:
-    chunks = retrieval.retrieve(question, schemes=slugs or None)
+def _is_followup(question: str, last_scheme: str | None) -> bool:
+    """Short elliptical question that leans on the previous scheme ("and the exit load?")."""
+    return last_scheme in config.SCHEME_BY_SLUG and (bool(FOLLOWUP_RE.match(question)) or len(question.split()) <= 4)
+
+
+def _general_hit(question: str) -> list[dict] | None:
+    """Passages if the question is a general mutual-fund question that a regulator / AMFI / HDFC FAQ document answers
+    (e.g. "What does the riskometer mean?", "What is a Direct Plan?"), else None."""
+    chunks = retrieval.retrieve(question, schemes=None)
+    if not chunks:
+        return None
+    top = chunks[0]
+    if top["scheme"] != "all" or top["doc_type"] not in GENERAL_DOCS:
+        return None
+    if max(c["score"] for c in chunks[:3]) >= GENERAL_MIN_SCORE:
+        return chunks
+    if top["doc_type"] in REGULATOR_DOCS and top["score"] >= REGULATOR_MIN_SCORE:
+        return chunks
+    return None
+
+
+def _rag(question: str, slugs: list[str], last_scheme: str | None, chunks: list[dict] | None = None) -> Iterator[dict]:
+    chunks = chunks or retrieval.retrieve(question, schemes=slugs or None)
     if not chunks:
         yield from _no_result()
         return
@@ -213,13 +242,18 @@ def stream(question: str, last_scheme: str | None = None) -> Iterator[dict]:
     keys = _fact_keys(question)
 
     if not slugs and (keys or GENERIC_SCHEME_WORDS.search(question)):
+        if not _is_followup(question, last_scheme):
+            general = _general_hit(question)
+            if general:                                 # "What is a Direct Plan?": no scheme needed
+                yield from _rag(question, [], last_scheme, general)
+                return
         if last_scheme in config.SCHEME_BY_SLUG:   # follow-up: "and the exit load?"
             slugs = [last_scheme]
         else:
             yield from _clarify(question)
             return
 
-    if keys and slugs:
+    if keys and slugs and not COMPONENT_RE.search(question):
         instant = _instant(keys, slugs)
         if instant is not None:
             yield from instant

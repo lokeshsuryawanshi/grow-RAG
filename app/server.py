@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 from rag import embedding, pipeline, retrieval
 
-STATIC = Path(__file__).parent / "static"
+PUBLIC = Path(__file__).resolve().parent.parent / "public"   # the web page; Vercel serves it from its CDN
 log = logging.getLogger("app")
 feedback_counts: Counter = Counter()   # anonymous: only "up"/"down" per answer type, never text
 
@@ -75,9 +75,9 @@ def healthz() -> dict:
     return {"ok": True}
 
 
-@app.get("/")
-def index():
-    return FileResponse(STATIC / "index.html")
+if PUBLIC.is_dir():  # absent inside the Vercel function bundle, where the CDN serves these files
+    @app.get("/")
+    def index():
+        return FileResponse(PUBLIC / "index.html")
 
-
-app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    app.mount("/", StaticFiles(directory=PUBLIC), name="public")   # keep last: API routes above win

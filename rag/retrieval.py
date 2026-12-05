@@ -17,7 +17,9 @@ import config
 from rag import embedding
 
 STOP = set("the a an of is are what which for in on to and or me my tell about does do how can i it its this that with by be as at from".split())
-DOC_WEIGHT = {"Scheme page": 1.15, "Fund Facts": 1.1, "KIM": 1.05, "Monthly factsheet": 1.0, "SID": 0.95}
+DOC_WEIGHT = {"Scheme page": 1.15, "Fund Facts": 1.1, "KIM": 1.05, "Monthly factsheet": 1.0, "SID": 0.95,
+              # short, self-contained FAQ answers beat long legal text for general questions
+              "FAQ page": 1.1, "AMFI FAQ": 1.1, "Service page": 1.1, "Registrar page": 1.1, "TER report": 1.1}
 RRF_K = 60
 POOL = 40
 MIN_DENSE = 0.30   # best cosine similarity needed, else "no result"

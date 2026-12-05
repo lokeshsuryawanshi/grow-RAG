@@ -1,0 +1,12 @@
+# Everything needed to rebuild the index from source files and run the tests
+# (not needed to run the app).
+-r requirements.txt
+pypdf             # read PDFs
+pytest
+httpx             # FastAPI TestClient
+requests          # scripts/fetch_sources.py
+huggingface_hub   # only if models/ is missing and the model must be downloaded
+pillow            # read scanned PDF pages for OCR
+openpyxl          # read the TER spreadsheet
+beautifulsoup4    # read saved HTML FAQ pages
+# OCR also needs the Tesseract binary: brew install tesseract

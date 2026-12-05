@@ -60,6 +60,8 @@ def scheme_for(doc: dict, page: int) -> str:
     """Scheme slug for a chunk. Factsheet pages map to their scheme; others use the doc's."""
     if doc["scheme"] != "all":
         return doc["scheme"]
+    if doc["doc_type"] != "Monthly factsheet":  # only the multi-scheme factsheet is split by page number
+        return "all"
     for s in config.SCHEMES:
         if page in s["factsheet_pages"]:
             return s["slug"]
@@ -69,7 +71,7 @@ def scheme_for(doc: dict, page: int) -> str:
 def chunk_document(doc: dict) -> list[dict]:
     out: list[dict] = []
     for pg in doc["pages"]:
-        slug = scheme_for(doc, pg["page"])
+        slug = pg.get("scheme") or scheme_for(doc, pg["page"])
         name = config.SCHEME_BY_SLUG[slug]["name"] if slug in config.SCHEME_BY_SLUG else "HDFC Mutual Fund"
         body = re.sub(r"\s+", " ", pg["text"]).strip()
         for piece in pack(body):
@@ -79,7 +81,7 @@ def chunk_document(doc: dict) -> list[dict]:
                 "id": f"{doc['id']}-p{pg['page']}-{len(out):03d}",
                 "doc_id": doc["id"], "title": doc["title"], "doc_type": doc["doc_type"],
                 "scheme": slug, "scheme_name": name,
-                "url": doc["url"], "page": pg["page"], "as_of": doc["as_of"],
+                "url": pg.get("url") or doc["url"], "page": pg["page"], "as_of": doc["as_of"],
                 "text": piece,
                 "ctext": f"{name} | {doc['doc_type']}: {piece}",
             })

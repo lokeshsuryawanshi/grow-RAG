@@ -18,7 +18,7 @@ PII_PATTERNS = {
 }
 
 ADVICE_PATTERNS = [
-    r"\b(should|shall|must|can|could|would)\s+(i|we)\b",
+    r"\b(should|shall|must|could|would)\s+(i|we)\b",   # "can I ..." is usually eligibility ("can I invest via the exchange?")
     r"\b(is|are)\s+(it|this|that|they)?\s*(a\s+)?(good|bad|safe|wise|worth|right)\b",
     r"\b(good|bad|safe|wise|risky|right)\s+(investment|fund|choice|option|idea|time|buy|scheme)\b",
     r"\bworth\s+(buying|investing|it)\b",
@@ -30,7 +30,7 @@ ADVICE_PATTERNS = [
     r"\brecommend\w*\b",
     r"\bsuggest\w*\b",
     r"\badvice\b|\badvise\b",
-    r"\b(buy|sell|switch|redeem|hold|exit)\s+(this|that|it|the|my|now|or)\b",
+    r"\b(buy|sell|hold|exit)\s+(this|that|it|now|or)\b",   # "how do I redeem my units?" is a process question, not advice
     r"\bmy\s+portfolio\b|\basset\s+allocation\b|\ballocate\b",
     r"\bwhich\s+(one\s+)?(should|to)\b",
 ]

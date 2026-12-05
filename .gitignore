@@ -10,3 +10,4 @@ __pycache__/
 data/raw/
 data/chroma/
 sources/hdfc-pdf/
+.vercel/

@@ -16,18 +16,23 @@ class OnnxEmbedder:
 
     def __init__(self):
         import onnxruntime as ort
-        from huggingface_hub import hf_hub_download
         from tokenizers import Tokenizer
 
-        cache = str(config.MODEL_DIR)
-        def fetch(name: str) -> str:
-            try:  # cache first: no network round-trip at runtime
-                return hf_hub_download(HF_REPO, name, cache_dir=cache, local_files_only=True)
-            except Exception:
-                return hf_hub_download(HF_REPO, name, cache_dir=cache)
+        local = config.MODEL_LOCAL_DIR
+        if (local / "model.onnx").exists() and (local / "tokenizer.json").exists():
+            model_path, tok_path = str(local / "model.onnx"), str(local / "tokenizer.json")  # shipped with the repo
+        else:  # fallback for a checkout without models/: download once from Hugging Face
+            from huggingface_hub import hf_hub_download
 
-        model_path = fetch("onnx/model.onnx")
-        tok_path = fetch("tokenizer.json")
+            cache = str(config.MODEL_DIR)
+
+            def fetch(name: str) -> str:
+                try:  # cache first: no network round-trip
+                    return hf_hub_download(HF_REPO, name, cache_dir=cache, local_files_only=True)
+                except Exception:
+                    return hf_hub_download(HF_REPO, name, cache_dir=cache)
+
+            model_path, tok_path = fetch("onnx/model.onnx"), fetch("tokenizer.json")
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 1
         self.session = ort.InferenceSession(model_path, opts, providers=["CPUExecutionProvider"])

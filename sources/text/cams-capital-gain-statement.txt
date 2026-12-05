@@ -1,0 +1,17 @@
+# CAMS (registrar and transfer agent of HDFC Mutual Fund): Capital Gain / Loss Statement page. Text copied from the page on 2026-12-05.
+# Page: https://www.camsonline.com/Investors/Statements/Capital-Gain&Capital-Loss-statement
+
+Q: What is the Capital Gain / Loss Statement?
+A: The Capital Gain / Loss Statement provides one view of your investment performance across CAMS serviced Mutual Funds, for current and past Financial Years. The statement also provides details of your withdrawals from your fund account, a summary of IDCW pay outs, as well as realised gains/losses on a FIFO (first-in-first-out) basis, segregated as long term and short term for equity and non-equity fund classes.
+
+Q: How do I get my Capital Gain / Loss Statement from CAMS?
+A: On the CAMS page for the Capital Gain / Loss Statement, fill in the form to receive your copy by email. Choose the period (for example, the previous financial year), enter the email registered in your folio and your PAN, choose the delivery option (an encrypted attachment by email), choose the fund selection, choose the statement format (PDF, Text, JSON or Excel) and set a password. The statement is encrypted with the password you provide and emailed only to the address registered in your folio.
+
+Q: Which email address does CAMS send the Capital Gain / Loss Statement to?
+A: Enter the email ID registered in your folio. For security purposes, the statement is encrypted using the password you provide in the form and is emailed only to the address registered in your folio. If you wish to update your email ID online, you can use the self-service chatbot CAMServ or the GoGreen service.
+
+Q: Does the Capital Gain / Loss Statement include my demat holdings?
+A: The statements may not reflect the complete information on your demat holdings, which is based on the last available details received from depositories. Check with your Depository Participant (DP) for details on demat holdings.
+
+Q: What are the risks of receiving the statement by email?
+A: A Capital Gain / Loss Statement requested via email could be intercepted by hackers en route to your mailbox, or seen by unauthorized individuals if your inbox security is inadequate. CAMS accepts no liability for the contents of the statement.

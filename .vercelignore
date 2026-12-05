@@ -1,0 +1,19 @@
+# Keep the serverless bundle small: only the code, the search index, the facts and the embedding model are needed at runtime.
+.venv/
+.git/
+.hf_cache/
+.model_cache/
+.claude/
+__pycache__/
+*.pyc
+.pytest_cache/
+sources/
+data/raw/
+data/chunks/
+tests/
+deliverables/
+scripts/
+*.pdf
+*.md
+requirements-build.txt
+.env

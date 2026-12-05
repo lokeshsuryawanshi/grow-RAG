@@ -9,7 +9,8 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 CHUNKS_DIR = DATA_DIR / "chunks"
 CHROMA_DIR = DATA_DIR / "chroma"
-MODEL_DIR = ROOT / ".model_cache"
+MODEL_DIR = ROOT / ".model_cache"                  # download cache (git-ignored), only used if models/ is missing
+MODEL_LOCAL_DIR = ROOT / "models" / "all-MiniLM-L6-v2"  # committed copy of the ONNX model: no download at deploy or runtime
 
 # --- Corpus -----------------------------------------------------------------
 SOURCES_DIR = ROOT / "sources"

@@ -46,9 +46,9 @@ Last updated from sources: 01 Dec 2026
 _type: comparison_
 
 **Q: How will I get my account statement after investing?**  
-A: HDFC Large Cap Fund will send a Consolidated Account Statement detailing all transactions to the unit holder’s registered email address by the 12th of the following month (or by the 15th for physical copies).  
-Source: [HDFC Large Cap Fund - Key Information Memorandum, p.19](https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20Large%20Cap%20Fund%20dated%20November%2025%2C%202026.pdf#page=19)  
-Last updated from sources: 25 Nov 2026  
+A: Mutual funds are required to issue statements of accounts within five working days from the date of closure of the initial subscription of the scheme.  
+Source: [AMFI - Investor Service FAQs](https://www.amfiindia.com/investor/become-mf-distributor?zoneName=InvestorService)  
+Last updated from sources: 05 Dec 2026  
 _type: answer_
 
 **Q: Should I buy HDFC Large Cap Fund?**  
@@ -62,6 +62,19 @@ Source: [HDFC Mutual Fund factsheets](https://www.hdfcfund.com/mutual-funds/fact
 _type: performance_
 
 **Q: How to download capital-gains statement?**  
-A: I couldn't find that in the HDFC Mutual Fund documents I have. For general investor information, see the link below.  
-Source: [SEBI Investor Education](https://investor.sebi.gov.in/)  
-_type: no_result_
+A: On the CAMS page for the Capital Gain / Loss Statement, fill in the form to receive your copy by email. Choose the period, enter the email registered in your folio and your PAN, choose the delivery option (an encrypted attachment by email), choose the fund selection, choose the statement format (PDF, Text, JSON or Excel) and set a password. The statement is encrypted with the password you provide and emailed only to the address registered in your folio.  
+Source: [CAMS - Capital Gain / Loss Statement](https://www.camsonline.com/Investors/Statements/Capital-Gain&Capital-Loss-statement)  
+Last updated from sources: 05 Dec 2026  
+_type: answer_
+
+**Q: How many risk levels does the SEBI riskometer have?**  
+A: The SEBI risk-o-meter has six levels of risk.  
+Source: [SEBI circular on Product Labeling in Mutual Fund schemes - Risk-o-meter (5 Oct 2020)](https://www.sebi.gov.in/legal/circulars/oct-2020/circular-on-product-labeling-in-mutual-fund-schemes-risk-o-meter_47796.html)  
+Last updated from sources: 05 Oct 2020  
+_type: answer_
+
+**Q: What is a Direct Plan?**  
+A: A Direct Plan is a way to invest in a mutual fund scheme without using a distributor or agent, resulting in a lower expense ratio and a separate, higher NAV compared to the Regular Plan.  
+Source: [AMFI - Investor Service FAQs](https://www.amfiindia.com/investor/become-mf-distributor?zoneName=InvestorService)  
+Last updated from sources: 05 Dec 2026  
+_type: answer_

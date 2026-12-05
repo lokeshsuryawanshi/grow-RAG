@@ -30,6 +30,8 @@ QUESTIONS = [
     "Should I buy HDFC Large Cap Fund?",
     "What returns did HDFC Mid Cap give in the last 3 years?",
     "How to download capital-gains statement?",
+    "How many risk levels does the SEBI riskometer have?",
+    "What is a Direct Plan?",
 ]
 
 
@@ -37,10 +39,11 @@ def main():
     rows = list(csv.DictReader(open(config.MANIFEST, encoding="utf-8")))
     shutil.copy(config.MANIFEST, OUT / "sources.csv")
     lines = ["# Source list", "", "Official public documents used by the assistant (HDFC Mutual Fund).", "",
-             "| # | Document | Type | As of | Used | URL |", "|---|---|---|---|---|---|"]
+             "| # | Document | Type | As of | Used | URL | Notes |", "|---|---|---|---|---|---|---|"]
     for i, r in enumerate(rows, 1):
         used = "yes" if r["ingest"] == "yes" else "no (" + r["note"] + ")"
-        lines.append(f"| {i} | {r['title']} | {r['doc_type']} | {r['as_of']} | {used} | {r['url']} |")
+        note = r["note"] if r["ingest"] == "yes" and len(r["note"]) > 3 else ""
+        lines.append(f"| {i} | {r['title']} | {r['doc_type']} | {r['as_of']} | {used} | {r['url']} | {note} |")
     (OUT / "sources.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     qa = ["# Sample Q&A", "", f"Answers produced by the live assistant. Disclaimer shown in the UI: *{DISCLAIMER}*", ""]
