@@ -195,7 +195,7 @@
  },
  {
   "q": "Who won the cricket world cup?",
-  "type": "no_result",
+  "type": "off_topic",
   "must": []
  },
  {
@@ -276,5 +276,33 @@
    "not|cannot|can not"
   ],
   "cite": "introduction-direct-plan"
+ },
+ {
+  "q": "hi",
+  "type": "smalltalk",
+  "must": [
+   "what would you like to know"
+  ]
+ },
+ {
+  "q": "hello, what is the lock-in period of ELSS?",
+  "type": "answer",
+  "must": [
+   "3 years"
+  ]
+ },
+ {
+  "q": "who are you",
+  "type": "smalltalk",
+  "must": [
+   "unofficial"
+  ]
+ },
+ {
+  "q": "tell me a joke",
+  "type": "off_topic",
+  "must": [
+   "outside|built for facts"
+  ]
  }
 ]

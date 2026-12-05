@@ -35,8 +35,17 @@ QUESTIONS = [
 ]
 
 
+def write_public_sources(rows: list[dict]) -> None:
+    """public/sources.json feeds the "Sources" sheet in the web UI."""
+    import json
+
+    items = [{"title": r["title"], "type": r["doc_type"], "as_of": r["as_of"], "url": r["url"]} for r in rows if r["ingest"] == "yes"]
+    (config.ROOT / "public" / "sources.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main():
     rows = list(csv.DictReader(open(config.MANIFEST, encoding="utf-8")))
+    write_public_sources(rows)
     shutil.copy(config.MANIFEST, OUT / "sources.csv")
     lines = ["# Source list", "", "Official public documents used by the assistant (HDFC Mutual Fund).", "",
              "| # | Document | Type | As of | Used | URL | Notes |", "|---|---|---|---|---|---|---|"]

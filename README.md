@@ -10,7 +10,7 @@ A facts-only FAQ assistant for HDFC Mutual Fund schemes. It answers questions su
 
 ## How it works
 ```
-question ─► guardrails (PII · advice · performance) ─► instant facts store  ─────────────┐
+question ─► small talk / scope ─► guardrails (PII · advice · performance) ─► instant facts store ┐
                                                     └► hybrid retrieval (BM25 + MiniLM) ─► LLM (streamed) ─► answer + source
 ```
 | Stage | Module | Notes |
@@ -22,6 +22,7 @@ question ─► guardrails (PII · advice · performance) ─► instant facts s
 | Facts store | `rag/facts.py` | verified key facts for instant, LLM-free answers |
 | Generation | `rag/generation.py` | Groq `openai/gpt-oss-120b` (fallback `gpt-oss-20b`), streamed |
 | Guardrails | `rag/guardrails.py` | PII, advice and performance checks before any retrieval |
+| Small talk and scope | `rag/smalltalk.py` | "hi", "thanks", "who are you", "what can you do" get a friendly reply with example questions; "hi, exit load of mid cap?" drops the greeting and answers; questions with nothing to do with mutual funds get an "outside my scope" reply (no LLM call) |
 
 Speed: facts answer in about 1 ms; document questions start streaming in about 0.5 s.
 
@@ -51,16 +52,17 @@ Original 30 questions (before the SEBI, AMFI, CAMS and FAQ sources were added):
 | openai/gpt-oss-20b | 30/30 | about 0.6 s |
 | qwen/qwen3.8-27b | 30/30 | 0.3 to 8 s (varied) |
 
-The set now has 40 questions; the 10 new ones cover the riskometer, capital-gains statement, folio, cut-off times, Direct Plan, redemption and the expense-ratio breakdown. See `scripts/eval.py`.
+The set now has 44 questions (4 added for small talk, greeting plus question, and off-topic handling); the 10 new ones cover the riskometer, capital-gains statement, folio, cut-off times, Direct Plan, redemption and the expense-ratio breakdown. See `scripts/eval.py`.
 
 ## Deploy on Vercel (recommended: no sleep, free)
 The repo is already laid out for Vercel:
 - `public/` is the web page, served from Vercel's CDN.
-- `api/index.py` is the serverless function (FastAPI) for `/api/*` and `/healthz`; `vercel.json` rewrites to it and picks the Mumbai region.
+- `app/server.py` is the FastAPI app. Vercel detects it and runs it as one serverless function for `/api/*` and `/healthz`; `vercel.json` picks the Mumbai region and a 60 s limit. There are no rewrites and no `api/` folder.
+- On Vercel the app must NOT mount `public/` itself (`app.mount("/", StaticFiles(...))`): Vercel then answers every GET with `{"detail":"Not Found"}`. `app/server.py` skips that mount when the `VERCEL` environment variable is set.
 - `models/all-MiniLM-L6-v2/` is the embedding model, shipped in the repo (about 90 MB), so nothing is downloaded at deploy or runtime.
 - `.vercelignore` keeps `sources/`, tests and scripts out of the function bundle (about 300 MB with dependencies; the Python limit is 500 MB).
 
-Steps: on vercel.com choose **Add New, Project**, import the GitHub repo, leave the framework as **Other**, add the environment variable `GROQ_API_KEY`, and deploy. Nothing else to set.
+Steps: on vercel.com choose **Add New, Project**, import the GitHub repo, leave the framework preset as detected (FastAPI), add the environment variable `GROQ_API_KEY`, and deploy. Nothing else to set.
 
 ## Deploy on Render (alternative)
 - Build: `pip install -r requirements.txt && python scripts/warm_model.py`

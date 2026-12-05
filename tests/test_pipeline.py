@@ -50,8 +50,17 @@ def test_advice_performance_pii_short_circuit():
     assert pipeline.answer("my pan is ABCDE1234F")["type"] == "pii_rejected"
 
 
-def test_out_of_corpus_is_no_result():
-    assert pipeline.answer("Who won the cricket world cup?")["type"] == "no_result"
+def test_off_topic_gets_a_friendly_scope_reply():
+    r = pipeline.answer("Who won the cricket world cup?")
+    assert r["type"] == "off_topic" and r["citation"] is None and len(r["suggestions"]) == 3
+
+
+def test_fund_question_not_in_documents_is_no_result(monkeypatch):
+    def not_found(*a, **k):
+        yield generation.NOT_FOUND
+    monkeypatch.setattr(generation, "stream_llm", not_found)
+    r = pipeline.answer("Does HDFC have a branch in Pune?")
+    assert r["type"] == "no_result" and r["citation"] and len(r["suggestions"]) == 3
 
 
 def test_output_cleaning_strips_reasoning_and_urls():

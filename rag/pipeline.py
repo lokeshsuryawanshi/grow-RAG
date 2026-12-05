@@ -15,7 +15,7 @@ from datetime import date
 from typing import Iterator
 
 import config
-from rag import facts, generation, guardrails, retrieval
+from rag import facts, generation, guardrails, retrieval, smalltalk
 
 log = logging.getLogger("rag.pipeline")
 
@@ -40,6 +40,7 @@ GENERAL_MIN_SCORE = 0.5          # a general-document passage this similar (amon
 REGULATOR_DOCS = {"SEBI circular", "AMFI FAQ"}
 REGULATOR_MIN_SCORE = 0.35       # regulator wording is formal, so its passages score lower for plain questions
 FOLLOWUP_RE = re.compile(r"^(and|also|what about|how about|same for|then)\b", re.I)
+OFF_TOPIC_MAX_SCORE = 0.42          # no fund words in the question and no passage this close: it is not about mutual funds
 LAST_UPDATED_FMT = "%d %b %Y"
 EDU = guardrails.LINK_EDU
 
@@ -73,11 +74,19 @@ def _scheme_citation(slug: str, fact: dict) -> dict:
     return {"label": fact["source"] if "Fund Facts" in fact["source"] else f"{name} (Direct): HDFC scheme page", "url": fact["url"]}
 
 
-def _no_result(msg: str | None = None) -> Iterator[dict]:
-    yield from _single(
-        _event("no_result", {"label": EDU["label"], "url": EDU["url"]}),
-        msg or "I couldn't find that in the HDFC Mutual Fund documents I have. For general investor information, see the link below.",
-    )
+def _canned(r: dict) -> Iterator[dict]:
+    """A ready-made reply (small talk, off-topic, not found) as events."""
+    yield from _single(_event(r["type"], r.get("citation"), title=r["title"], suggestions=r["suggestions"]), r["answer"])
+
+
+def _no_result(question: str = "") -> Iterator[dict]:
+    """Nothing in the documents answers it. Say so differently for "not covered" and "not about mutual funds at all"."""
+    if question and not smalltalk.on_topic(question):
+        yield from _canned(smalltalk.off_topic_reply())
+        return
+    r = smalltalk.not_found_reply()
+    r["citation"] = {"label": EDU["label"], "url": EDU["url"]}
+    yield from _canned(r)
 
 
 def _clarify(question: str) -> Iterator[dict]:
@@ -161,7 +170,7 @@ def _general_hit(question: str) -> list[dict] | None:
 def _rag(question: str, slugs: list[str], last_scheme: str | None, chunks: list[dict] | None = None) -> Iterator[dict]:
     chunks = chunks or retrieval.retrieve(question, schemes=slugs or None)
     if not chunks:
-        yield from _no_result()
+        yield from _no_result(question)
         return
     top = chunks[0]
     meta = _meta_for(top, slugs, last_scheme)
@@ -177,15 +186,15 @@ def _rag(question: str, slugs: list[str], last_scheme: str | None, chunks: list[
                 break
     except generation.MissingKeyError:
         log.warning("GROQ_API_KEY not set: extractive fallback")
-        yield from _extractive(meta, top)
+        yield from _extractive(meta, top, question)
         return
     except Exception as e:  # network / API failure
         log.warning("LLM call failed (%s): extractive fallback", type(e).__name__)
-        yield from _extractive(meta, top)
+        yield from _extractive(meta, top, question)
         return
 
     if not head.strip() or generation.NOT_FOUND in head:
-        yield from _no_result()
+        yield from _no_result(question)
         return
     tag = TAG_RE.match(head.lstrip())
     if tag:
@@ -218,10 +227,10 @@ def _rag(question: str, slugs: list[str], last_scheme: str | None, chunks: list[
     yield {"event": "done"}
 
 
-def _extractive(meta: dict, top: dict) -> Iterator[dict]:
+def _extractive(meta: dict, top: dict, question: str = "") -> Iterator[dict]:
     """LLM unavailable: show the retrieved passage only if it is a confident match."""
     if top["score"] < 0.55:
-        yield from _no_result()
+        yield from _no_result(question)
         return
     yield from _single(meta, top["text"][:240].rsplit(" ", 1)[0] + "…")
 
@@ -232,6 +241,14 @@ def stream(question: str, last_scheme: str | None = None) -> Iterator[dict]:
         yield from _single(_event("no_result"), "Please type a question.")
         return
 
+    greeted, rest = smalltalk.strip_greeting(question)
+    if greeted and rest:                      # "hi, what is the exit load of mid cap?" -> just answer the question
+        question = rest
+    chat = smalltalk.match(question)
+    if chat and not guardrails.detect_pii(question):
+        yield from _canned(chat)              # hi / thanks / who are you / what can you do ...
+        return
+
     blocked = guardrails.check(question)
     if blocked:
         meta = _event(blocked["type"], blocked["citation"])
@@ -240,6 +257,12 @@ def stream(question: str, last_scheme: str | None = None) -> Iterator[dict]:
 
     slugs = retrieval.detect_schemes(question)
     keys = _fact_keys(question)
+
+    if not slugs and not keys and not smalltalk.on_topic(question) and not _is_followup(question, last_scheme):
+        chunks = retrieval.retrieve(question, schemes=None)      # nothing about funds in it: skip the LLM unless a passage really matches
+        if not chunks or chunks[0]["score"] < OFF_TOPIC_MAX_SCORE:
+            yield from _canned(smalltalk.off_topic_reply())
+            return
 
     if not slugs and (keys or GENERIC_SCHEME_WORDS.search(question)):
         if not _is_followup(question, last_scheme):

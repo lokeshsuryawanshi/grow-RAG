@@ -1,18 +1,20 @@
 """Phase 5: FastAPI server. Stateless; user messages are never logged or stored."""
 import json
 import logging
+import os
 from collections import Counter
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from rag import embedding, pipeline, retrieval
 
-PUBLIC = Path(__file__).resolve().parent.parent / "public"   # the web page; Vercel serves it from its CDN
+PUBLIC = Path(__file__).resolve().parent.parent / "public"   # the web page (HTML, CSS, JS, fonts)
+ON_VERCEL = bool(os.getenv("VERCEL"))   # set by Vercel at build time and at run time
 log = logging.getLogger("app")
 feedback_counts: Counter = Counter()   # anonymous: only "up"/"down" per answer type, never text
 
@@ -75,9 +77,22 @@ def healthz() -> dict:
     return {"ok": True}
 
 
-if PUBLIC.is_dir():  # absent inside the Vercel function bundle, where the CDN serves these files
-    @app.get("/")
-    def index():
-        return FileResponse(PUBLIC / "index.html")
+@app.get("/", include_in_schema=False)
+def index():
+    page = PUBLIC / "index.html"
+    # On Vercel the CDN serves public/ itself; the redirect is only a safety net if "/" ever reaches this function.
+    return FileResponse(page) if page.is_file() else RedirectResponse("/index.html")
 
+
+if PUBLIC.is_dir() and not ON_VERCEL:
+    # Local runs and Render serve public/ from here. NOT on Vercel: Vercel treats a StaticFiles mount at "/" as a
+    # catch-all for every GET (even /api/examples and /healthz), which then answer {"detail":"Not Found"}.
     app.mount("/", StaticFiles(directory=PUBLIC), name="public")   # keep last: API routes above win
+
+
+if ON_VERCEL:
+    try:   # warm up during the cold start so the first question doesn't pay for loading the index and the model
+        retrieval.get_index()
+        embedding.warm_up()
+    except Exception:   # never fail the import; the first request retries lazily
+        log.exception("warm-up failed")
