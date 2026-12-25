@@ -127,7 +127,8 @@
       $("gateLead").textContent = j.approved ? "Approved. The two actions below ran once; the email is a draft and was not sent." : "Rejected. Nothing was saved and no draft was created.";
       if (!j.approved) { result.append(resRow(true, j.message)); return; }
       for (const x of j.results) result.append(resRow(true, STATUS[x.status] || x.status, x.target));
-      result.append(h("p", { class: "sub", text: `Ran through MCP over ${j.transport === "mcp-stdio" ? "stdio (a separate MCP server process)" : "a direct call"}. ${j.note || ""}` }));
+      result.append(h("p", { class: "sub", text: j.transport === "mcp-stdio" ? "Ran through MCP over stdio (a separate MCP server process)."
+        : `Not run through MCP on this host. ${j.note || "The same approval-guarded functions were called directly."}` }));
       reviewed.disabled = true;
     } catch (err) {
       result.append(resRow(false, "Could not reach the server. Nothing was saved."));
