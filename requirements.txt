@@ -1,10 +1,12 @@
 # Runtime only (what Vercel / Render install). Build and test tools are in requirements-build.txt.
-numpy
-rank_bm25
-onnxruntime
-tokenizers
-groq
-fastapi
-uvicorn
-python-dotenv
-mcp               # Milestone 5: MCP server and client for the approval-gated actions
+# Pinned to the versions the app was tested with. Unpinned, a fresh install picks up tokenizers 1.x, which renamed
+# Tokenizer.enable_truncation, and the whole function then fails to start (the Vercel build re-resolves whenever this file changes).
+numpy==2.5.5
+rank-bm25==0.2.2
+onnxruntime==1.32.0
+tokenizers==0.23.3
+groq==1.7.0
+fastapi==0.165.0
+uvicorn==0.55.0
+python-dotenv==1.2.4
+mcp==2.4.1
