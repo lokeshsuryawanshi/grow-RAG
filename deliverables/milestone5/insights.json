@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "product": "Groww",
+    "generated": "2026-12-23",
+    "source": "Google Play public reviews (com.nextbillion.groww)",
+    "window": {
+      "start": "2026-10-14",
+      "end": "2026-12-22",
+      "weeks": 10
+    },
+    "counts": {
+      "loaded": 8521,
+      "analysed": 1774,
+      "issue_reviews": 703,
+      "hinglish_excluded": 142,
+      "too_short_or_other_script": 6605,
+      "fee_scan": 2917
+    },
+    "ratings": {
+      "1": 808,
+      "2": 112,
+      "3": 216,
+      "4": 697,
+      "5": 6688
+    },
+    "clustering": {
+      "k": 5,
+      "silhouette": 0.0889
+    },
+    "llm": "openai/gpt-oss-120b",
+    "used_templates_for": []
+  },
+  "themes": [
+    {
+      "id": 0,
+      "size": 207,
+      "share_pct": 29,
+      "avg_rating": 1.39,
+      "terms": [
+        "download",
+        "rating",
+        "install",
+        "useless",
+        "place",
+        "lot",
+        "orders",
+        "mobile"
+      ],
+      "trend": "steady",
+      "recent_share_pct": 31,
+      "earlier_share_pct": 29,
+      "recent_count": 37,
+      "label": "App crashes and slowness",
+      "description": "Frequent glitches, hanging, and slow performance cause trade failures and user frustration.",
+      "rank": 1
+    },
+    {
+      "id": 2,
+      "size": 138,
+      "share_pct": 20,
+      "avg_rating": 1.29,
+      "terms": [
+        "hidden",
+        "charges",
+        "high",
+        "services",
+        "care",
+        "charge",
+        "scam",
+        "people"
+      ],
+      "trend": "steady",
+      "recent_share_pct": 20,
+      "earlier_share_pct": 20,
+      "recent_count": 24,
+      "label": "High hidden fees",
+      "description": "Users report unexpected charges, high service fees, and perceived scams with profit deductions.",
+      "rank": 2
+    },
+    {
+      "id": 3,
+      "size": 131,
+      "share_pct": 19,
+      "avg_rating": 1.35,
+      "terms": [
+        "future",
+        "term",
+        "invested",
+        "clearly",
+        "transfer",
+        "must",
+        "extremely",
+        "investing"
+      ],
+      "trend": "steady",
+      "recent_share_pct": 21,
+      "earlier_share_pct": 18,
+      "recent_count": 25,
+      "label": "Order execution & withdrawals",
+      "description": "Orders often not executed at expected prices; withdrawals take excessively long, causing cash‑flow issues.",
+      "rank": 3
+    },
+    {
+      "id": 1,
+      "size": 119,
+      "share_pct": 17,
+      "avg_rating": 1.71,
+      "terms": [
+        "chart",
+        "view",
+        "updating",
+        "live",
+        "set",
+        "limit",
+        "feature",
+        "possible"
+      ],
+      "trend": "steady",
+      "recent_share_pct": 16,
+      "earlier_share_pct": 17,
+      "recent_count": 19,
+      "label": "Chart and live data lag",
+      "description": "Delayed or frozen charts, inaccurate live prices, and missing trading‑view features hinder decisions.",
+      "rank": 4
+    },
+    {
+      "id": 4,
+      "size": 108,
+      "share_pct": 15,
+      "avg_rating": 1.37,
+      "terms": [
+        "deposit",
+        "accounts",
+        "says",
+        "family",
+        "unable",
+        "account",
+        "pan",
+        "trying"
+      ],
+      "trend": "steady",
+      "recent_share_pct": 13,
+      "earlier_share_pct": 16,
+      "recent_count": 16,
+      "label": "Account onboarding problems",
+      "description": "Difficulties adding PAN, bank details, opening accounts, and delayed fund deposits/withdrawals.",
+      "rank": 5
+    }
+  ],
+  "top_themes": [
+    0,
+    2,
+    3
+  ],
+  "quotes": [
+    {
+      "text": "worst app... i thought my mobile was slow.. actually this app is slow for trading..",
+      "rating": 1,
+      "date": "2026-10-30",
+      "id": "759fdda9ce",
+      "theme": "App crashes and slowness"
+    },
+    {
+      "text": "brokerage charges are too high as compared to others.....",
+      "rating": 2,
+      "date": "2026-10-19",
+      "id": "e20fab4116",
+      "theme": "High hidden fees"
+    },
+    {
+      "text": "The Groww app manipulates stock prices and trade execution, and also restricts or controls user activity during critical moments.",
+      "rating": 1,
+      "date": "2026-11-26",
+      "id": "04ee3fe0e4",
+      "theme": "Order execution & withdrawals"
+    }
+  ],
+  "fee_issue": {
+    "id": "trade_charges",
+    "name": "Brokerage and other charges on each trade",
+    "mentions": 194,
+    "low_rated_mentions": 122,
+    "confused_mentions": 22,
+    "scanned": 2917,
+    "recent_confused": 2,
+    "earlier_confused": 20,
+    "ranking": [
+      {
+        "id": "trade_charges",
+        "name": "Brokerage and other charges on each trade",
+        "mentions": 194,
+        "low_rated": 122,
+        "confused": 22
+      },
+      {
+        "id": "mtf_interest",
+        "name": "MTF interest and charges",
+        "mentions": 17,
+        "low_rated": 16,
+        "confused": 7
+      },
+      {
+        "id": "pledge",
+        "name": "Pledge and unpledge charges",
+        "mentions": 4,
+        "low_rated": 4,
+        "confused": 0
+      },
+      {
+        "id": "withdrawal",
+        "name": "Withdrawal and payment charges",
+        "mentions": 4,
+        "low_rated": 3,
+        "confused": 0
+      },
+      {
+        "id": "platform_api",
+        "name": "API, platform and subscription fees",
+        "mentions": 3,
+        "low_rated": 2,
+        "confused": 0
+      },
+      {
+        "id": "auto_square_off",
+        "name": "Auto square-off charges",
+        "mentions": 1,
+        "low_rated": 1,
+        "confused": 0
+      },
+      {
+        "id": "exit_load",
+        "name": "Mutual fund exit load",
+        "mentions": 0,
+        "low_rated": 0,
+        "confused": 0
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Whenever I sell stocks, the per-order charges and other deductions are not clearly displayed.",
+        "rating": 3,
+        "date": "2026-11-09",
+        "id": "f8f1e70d5d"
+      },
+      {
+        "text": "Grow charges excessively high fees for F&O trading, including brokerage, platform charges, and other hidden costs.",
+        "rating": 1,
+        "date": "2026-11-09",
+        "id": "077dfc63f3"
+      }
+    ],
+    "summary": "Customers find the brokerage and other fees unclear, often hidden, and unexpectedly high, with charges not fully disclosed before confirming trades."
+  }
+}

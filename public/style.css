@@ -55,6 +55,7 @@ body[data-state=chat] .bg{opacity:.4}
 .btn-text{white-space:nowrap;background:none;border:0;padding:10px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink2);min-height:44px;transition:background .2s,color .2s}
 .btn-text:hover{background:var(--accent-soft);color:var(--ink)}
 .btn-text[hidden]{display:none}
+a.btn-text{display:inline-flex;align-items:center;text-decoration:none}
 .icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--ink);transition:background .2s,transform .3s var(--ease)}
 .icon-btn:hover{background:var(--accent-soft)}
 .i-sun{display:none}

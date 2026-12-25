@@ -7,3 +7,4 @@ groq
 fastapi
 uvicorn
 python-dotenv
+mcp               # Milestone 5: MCP server and client for the approval-gated actions

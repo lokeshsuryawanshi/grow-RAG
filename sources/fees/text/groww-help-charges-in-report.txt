@@ -1,0 +1,26 @@
+What are the different charges mentioned in the report?
+Delivery Charges:
+Groww Charges:
+Brokerage:₹20 or 0.1% of trade value per order, whichever is lower. However, if the brokerage per trade is less than ₹5, then the minimum charge will be the lower of ₹5 or 2.5% of your trade value
+DP Charges (per sell transaction): For selling, are ₹16.5 (unless the sell value is under ₹100, then ₹0) plus depository fee of ₹3.5 for males or ₹3.25 for females, all subject to 18% GST. These are the charges per sell transaction
+External Charges:
+Stamp Duty: ₹0 for selling, 0.015% for buying.
+SEBI Turnover Charges: 0.0001%.
+Investor Protection Fund Trust Charge: 0.0001% for NSE.
+DP Charges: ₹3.5.
+Taxes:
+Securities Transaction Tax (STT): 0.1%.
+GST: 18% on all charges.
+Intraday Charges:
+Groww Charges:
+Brokerage: 
+₹20 or 0.1% of trade value per order, whichever is lower. However, if the brokerage per trade is less than ₹5, then the minimum charge will be the lower of ₹5 or 2.5% of your trade value
+External Charges:
+Stamp Duty: 0.003% for buying, ₹0 for selling.
+SEBI Turnover Charges: 0.0001%.
+DP Charges (per sell transaction): ₹0.
+Investor Protection Fund Trust Charge: 0.0001% for NSE.
+Taxes:
+Securities Transaction Tax (STT): ₹0 for buying, 0.025% for selling.
+GST: 18% on all charges.
+For a detailed breakdown of fees, please visit our Pricing Section by clicking the button below!

@@ -11,3 +11,7 @@ data/raw/
 data/chroma/
 sources/hdfc-pdf/
 .vercel/
+outputs/
+data/reviews/groww_reviews.csv
+data/pulse/review_vectors.npz
+sources/fees/raw/

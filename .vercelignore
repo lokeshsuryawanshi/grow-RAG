@@ -10,6 +10,8 @@ __pycache__/
 sources/
 data/raw/
 data/chunks/
+data/reviews/
+data/pulse/review_vectors.npz
 tests/
 deliverables/
 scripts/

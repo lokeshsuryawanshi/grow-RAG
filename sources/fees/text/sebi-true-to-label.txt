@@ -1,0 +1,12 @@
+SEBI circular SEBI/HO/MRD/TPD-1/P/CIR/2024/92, July 01, 2024: Charges levied by Market Infrastructure Institutions - True to Label
+5. In view of the aforesaid concerns and as per deliberations with SMAC, it has 
+been decided that the MIIs would comply with following additional principles 
+while designing the processes for charges levied on their members which are 
+to be recovered from the end clients: 
+a. The MII charges which are to be recovered from the end client should 
+be True to Label i.e. if certain MII charge is levied on the end client by 
+members (i.e. stock brokers, depository participants, clearing members), 
+it should be ensured by MIIs that the same amount is received by them. 
+b. The charge structure of the MII should be uniform and equal for all its 
+members instead of slab-wise viz. dependent on volume/activity of 
+members.

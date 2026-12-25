@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from pulse.api import router as pulse_router
 from rag import embedding, pipeline, retrieval
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"   # the web page (HTML, CSS, JS, fonts)
@@ -27,6 +28,7 @@ async def lifespan(_):
 
 
 app = FastAPI(title="HDFC MF FAQ Assistant", lifespan=lifespan)
+app.include_router(pulse_router)   # Milestone 5: weekly pulse + approval-gated MCP actions
 
 EXAMPLES = [
     "What is the exit load of HDFC Mid Cap Fund?",

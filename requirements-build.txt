@@ -10,3 +10,4 @@ pillow            # read scanned PDF pages for OCR
 openpyxl          # read the TER spreadsheet
 beautifulsoup4    # read saved HTML FAQ pages
 # OCR also needs the Tesseract binary: brew install tesseract
+google-play-scraper  # scripts/fetch_reviews.py (public Play Store reviews)

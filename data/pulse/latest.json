@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "product": "Groww",
+    "generated": "2026-12-23",
+    "source": "Google Play public reviews (com.nextbillion.groww)",
+    "window": {
+      "start": "2026-10-14",
+      "end": "2026-12-22",
+      "weeks": 10
+    },
+    "counts": {
+      "loaded": 8521,
+      "analysed": 1774,
+      "issue_reviews": 703,
+      "hinglish_excluded": 142,
+      "too_short_or_other_script": 6605,
+      "fee_scan": 2917
+    },
+    "ratings": {
+      "1": 808,
+      "2": 112,
+      "3": 216,
+      "4": 697,
+      "5": 6688
+    },
+    "clustering": {
+      "k": 5,
+      "silhouette": 0.0889
+    },
+    "llm": "openai/gpt-oss-120b",
+    "used_templates_for": []
+  },
+  "themes": [
+    {
+      "id": 0,
+      "size": 207,
+      "share_pct": 29,
+      "avg_rating": 1.39,
+      "terms": [
+        "download",
+        "rating",
+        "install",
+        "useless",
+        "place",
+        "lot",
+        "orders",
+        "mobile"
+      ],
+      "trend": "steady",
+      "recent_share_pct": 31,
+      "earlier_share_pct": 29,
+      "recent_count": 37,
+      "label": "App crashes and slowness",
+      "description": "Frequent glitches, hanging, and slow performance cause trade failures and user frustration.",
+      "rank": 1
+    },
+    {
+      "id": 2,
+      "size": 138,
+      "share_pct": 20,
+      "avg_rating": 1.29,
+      "terms": [
+        "hidden",
+        "charges",
+        "high",
+        "services",
+        "care",
+        "charge",
+        "scam",
+        "people"
+      ],
+      "trend": "steady",
+      "recent_share_pct": 20,
+      "earlier_share_pct": 20,
+      "recent_count": 24,
+      "label": "High hidden fees",
+      "description": "Users report unexpected charges, high service fees, and perceived scams with profit deductions.",
+      "rank": 2
+    },
+    {
+      "id": 3,
+      "size": 131,
+      "share_pct": 19,
+      "avg_rating": 1.35,
+      "terms": [
+        "future",
+        "term",
+        "invested",
+        "clearly",
+        "transfer",
+        "must",
+        "extremely",
+        "investing"
+      ],
+      "trend": "steady",
+      "recent_share_pct": 21,
+      "earlier_share_pct": 18,
+      "recent_count": 25,
+      "label": "Order execution & withdrawals",
+      "description": "Orders often not executed at expected prices; withdrawals take excessively long, causing cash‑flow issues.",
+      "rank": 3
+    },
+    {
+      "id": 1,
+      "size": 119,
+      "share_pct": 17,
+      "avg_rating": 1.71,
+      "terms": [
+        "chart",
+        "view",
+        "updating",
+        "live",
+        "set",
+        "limit",
+        "feature",
+        "possible"
+      ],
+      "trend": "steady",
+      "recent_share_pct": 16,
+      "earlier_share_pct": 17,
+      "recent_count": 19,
+      "label": "Chart and live data lag",
+      "description": "Delayed or frozen charts, inaccurate live prices, and missing trading‑view features hinder decisions.",
+      "rank": 4
+    },
+    {
+      "id": 4,
+      "size": 108,
+      "share_pct": 15,
+      "avg_rating": 1.37,
+      "terms": [
+        "deposit",
+        "accounts",
+        "says",
+        "family",
+        "unable",
+        "account",
+        "pan",
+        "trying"
+      ],
+      "trend": "steady",
+      "recent_share_pct": 13,
+      "earlier_share_pct": 16,
+      "recent_count": 16,
+      "label": "Account onboarding problems",
+      "description": "Difficulties adding PAN, bank details, opening accounts, and delayed fund deposits/withdrawals.",
+      "rank": 5
+    }
+  ],
+  "top_themes": [
+    0,
+    2,
+    3
+  ],
+  "quotes": [
+    {
+      "text": "worst app... i thought my mobile was slow.. actually this app is slow for trading..",
+      "rating": 1,
+      "date": "2026-10-30",
+      "id": "759fdda9ce",
+      "theme": "App crashes and slowness"
+    },
+    {
+      "text": "brokerage charges are too high as compared to others.....",
+      "rating": 2,
+      "date": "2026-10-19",
+      "id": "e20fab4116",
+      "theme": "High hidden fees"
+    },
+    {
+      "text": "The Groww app manipulates stock prices and trade execution, and also restricts or controls user activity during critical moments.",
+      "rating": 1,
+      "date": "2026-11-26",
+      "id": "04ee3fe0e4",
+      "theme": "Order execution & withdrawals"
+    }
+  ],
+  "weekly": [
+    {
+      "week_end": "2026-10-20",
+      "total": 70,
+      "0": 17,
+      "2": 16,
+      "3": 12,
+      "1": 10,
+      "4": 15
+    },
+    {
+      "week_end": "2026-10-27",
+      "total": 69,
+      "0": 24,
+      "2": 10,
+      "3": 16,
+      "1": 11,
+      "4": 8
+    },
+    {
+      "week_end": "2026-11-03",
+      "total": 84,
+      "0": 19,
+      "2": 23,
+      "3": 10,
+      "1": 19,
+      "4": 13
+    },
+    {
+      "week_end": "2026-11-10",
+      "total": 72,
+      "0": 23,
+      "2": 8,
+      "3": 14,
+      "1": 13,
+      "4": 14
+    },
+    {
+      "week_end": "2026-11-17",
+      "total": 75,
+      "0": 24,
+      "2": 18,
+      "3": 14,
+      "1": 10,
+      "4": 9
+    },
+    {
+      "week_end": "2026-11-24",
+      "total": 76,
+      "0": 24,
+      "2": 16,
+      "3": 12,
+      "1": 14,
+      "4": 10
+    },
+    {
+      "week_end": "2026-12-01",
+      "total": 62,
+      "0": 19,
+      "2": 12,
+      "3": 13,
+      "1": 11,
+      "4": 7
+    },
+    {
+      "week_end": "2026-12-08",
+      "total": 74,
+      "0": 20,
+      "2": 11,
+      "3": 15,
+      "1": 12,
+      "4": 16
+    },
+    {
+      "week_end": "2026-12-15",
+      "total": 65,
+      "0": 19,
+      "2": 14,
+      "3": 14,
+      "1": 9,
+      "4": 9
+    },
+    {
+      "week_end": "2026-12-22",
+      "total": 56,
+      "0": 18,
+      "2": 10,
+      "3": 11,
+      "1": 10,
+      "4": 7
+    }
+  ],
+  "fee_issue": {
+    "id": "trade_charges",
+    "name": "Brokerage and other charges on each trade",
+    "mentions": 194,
+    "low_rated_mentions": 122,
+    "confused_mentions": 22,
+    "scanned": 2917,
+    "recent_confused": 2,
+    "earlier_confused": 20,
+    "ranking": [
+      {
+        "id": "trade_charges",
+        "name": "Brokerage and other charges on each trade",
+        "mentions": 194,
+        "low_rated": 122,
+        "confused": 22
+      },
+      {
+        "id": "mtf_interest",
+        "name": "MTF interest and charges",
+        "mentions": 17,
+        "low_rated": 16,
+        "confused": 7
+      },
+      {
+        "id": "pledge",
+        "name": "Pledge and unpledge charges",
+        "mentions": 4,
+        "low_rated": 4,
+        "confused": 0
+      },
+      {
+        "id": "withdrawal",
+        "name": "Withdrawal and payment charges",
+        "mentions": 4,
+        "low_rated": 3,
+        "confused": 0
+      },
+      {
+        "id": "platform_api",
+        "name": "API, platform and subscription fees",
+        "mentions": 3,
+        "low_rated": 2,
+        "confused": 0
+      },
+      {
+        "id": "auto_square_off",
+        "name": "Auto square-off charges",
+        "mentions": 1,
+        "low_rated": 1,
+        "confused": 0
+      },
+      {
+        "id": "exit_load",
+        "name": "Mutual fund exit load",
+        "mentions": 0,
+        "low_rated": 0,
+        "confused": 0
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Whenever I sell stocks, the per-order charges and other deductions are not clearly displayed.",
+        "rating": 3,
+        "date": "2026-11-09",
+        "id": "f8f1e70d5d"
+      },
+      {
+        "text": "Grow charges excessively high fees for F&O trading, including brokerage, platform charges, and other hidden costs.",
+        "rating": 1,
+        "date": "2026-11-09",
+        "id": "077dfc63f3"
+      }
+    ],
+    "summary": "Customers find the brokerage and other fees unclear, often hidden, and unexpectedly high, with charges not fully disclosed before confirming trades."
+  },
+  "pulse": {
+    "text": "Weekly Product Pulse | week ending 22 Dec 2026\nSource: 703 low-rated Groww reviews, last 10 weeks.\n\nTop themes\n1. App crashes and slowness (29%): App crashes and slowness cause trade failures and frustration\n2. High hidden fees (20%): High hidden fees lead to perceived scams and unexpected charges\n3. Order execution & withdrawals (19%): Order execution delays and slow withdrawals hurt cash flow\n\nUser voices\n- \"worst app... i thought my mobile was slow.. actually this app is slow for trading..\" (1 star)\n- \"brokerage charges are too high as compared to others.....\" (2 star)\n- \"The Groww app manipulates stock prices and trade execution, and also restricts or controls user activity during critical moments.\" (1 star)\n\nKey observation: Fee confusion persists, with 22 reviews citing unclear brokerage and other charges before trade confirmation.\n\nActions\n1. Audit trade confirmation UI for transparent fee disclosure\n2. Prioritize performance fixes to reduce crashes and latency\n3. Improve order routing and withdrawal processing times",
+    "words": 162,
+    "parts": {
+      "theme_lines": [
+        "App crashes and slowness cause trade failures and frustration",
+        "High hidden fees lead to perceived scams and unexpected charges",
+        "Order execution delays and slow withdrawals hurt cash flow"
+      ],
+      "observation": "Fee confusion persists, with 22 reviews citing unclear brokerage and other charges before trade confirmation.",
+      "actions": [
+        "Audit trade confirmation UI for transparent fee disclosure",
+        "Prioritize performance fixes to reduce crashes and latency",
+        "Improve order routing and withdrawal processing times"
+      ]
+    }
+  },
+  "explainer": {
+    "title": "Brokerage and other charges on each trade: what each charge means",
+    "bullets": [
+      "Brokerage is the lower of ₹20 or 0.1% of trade value per order, with a minimum charge of ₹5.",
+      "When selling shares, DP charges are ₹3.50 (depository) plus ₹16.50 (platform) for males and ₹3.25 plus ₹16.50 for females, plus GST; the platform fee is waived for sell values under ₹100.",
+      "Regulatory and statutory charges include STT 0.1% on delivery trades, 0.025% on intraday sells, stamp duty 0.015% on delivery buys, and SEBI turnover charge 0.0001% of trade value.",
+      "GST of 18% is applied on all charges, including brokerage, DP charges, and regulatory fees.",
+      "SEBI guidelines cap brokerage for equity delivery trades at 2.5% of the trade value.",
+      "Charges recovered from end clients must be received by the market infrastructure institution in the same amount (True to Label principle)."
+    ],
+    "links": [
+      {
+        "id": "groww-help-charges-in-report",
+        "label": "Groww Help: What are the different charges mentioned in the report?",
+        "url": "https://groww.in/help/stocks,-f&o,-ipo-&-mtf/discoverable/what-are-the-different-charges-mentioned-in-the-report",
+        "publisher": "Groww",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "sebi-true-to-label",
+        "label": "SEBI circular: Charges levied by Market Infrastructure Institutions - True to Label (1 Jul 2024)",
+        "url": "https://www.sebi.gov.in/legal/circulars/jul-2024/charges-levied-by-market-infrastructure-institutions-true-to-label_84506.html",
+        "publisher": "SEBI",
+        "checked": "2026-12-23"
+      }
+    ],
+    "last_checked": "2026-12-23"
+  },
+  "record": {
+    "date": "2026-12-23",
+    "top_themes": [
+      "App crashes and slowness (29% of low-rated reviews)",
+      "High hidden fees (20% of low-rated reviews)",
+      "Order execution & withdrawals (19% of low-rated reviews)"
+    ],
+    "weekly_pulse": "Weekly Product Pulse | week ending 22 Dec 2026\nSource: 703 low-rated Groww reviews, last 10 weeks.\n\nTop themes\n1. App crashes and slowness (29%): App crashes and slowness cause trade failures and frustration\n2. High hidden fees (20%): High hidden fees lead to perceived scams and unexpected charges\n3. Order execution & withdrawals (19%): Order execution delays and slow withdrawals hurt cash flow\n\nUser voices\n- \"worst app... i thought my mobile was slow.. actually this app is slow for trading..\" (1 star)\n- \"brokerage charges are too high as compared to others.....\" (2 star)\n- \"The Groww app manipulates stock prices and trade execution, and also restricts or controls user activity during critical moments.\" (1 star)\n\nKey observation: Fee confusion persists, with 22 reviews citing unclear brokerage and other charges before trade confirmation.\n\nActions\n1. Audit trade confirmation UI for transparent fee disclosure\n2. Prioritize performance fixes to reduce crashes and latency\n3. Improve order routing and withdrawal processing times",
+    "identified_fee_issue": "Brokerage and other charges on each trade: Customers find the brokerage and other fees unclear, often hidden, and unexpectedly high, with charges not fully disclosed before confirming trades.",
+    "explanation_bullets": [
+      "Brokerage is the lower of ₹20 or 0.1% of trade value per order, with a minimum charge of ₹5.",
+      "When selling shares, DP charges are ₹3.50 (depository) plus ₹16.50 (platform) for males and ₹3.25 plus ₹16.50 for females, plus GST; the platform fee is waived for sell values under ₹100.",
+      "Regulatory and statutory charges include STT 0.1% on delivery trades, 0.025% on intraday sells, stamp duty 0.015% on delivery buys, and SEBI turnover charge 0.0001% of trade value.",
+      "GST of 18% is applied on all charges, including brokerage, DP charges, and regulatory fees.",
+      "SEBI guidelines cap brokerage for equity delivery trades at 2.5% of the trade value.",
+      "Charges recovered from end clients must be received by the market infrastructure institution in the same amount (True to Label principle)."
+    ],
+    "source_links": [
+      "https://groww.in/help/stocks,-f&o,-ipo-&-mtf/discoverable/what-are-the-different-charges-mentioned-in-the-report",
+      "https://www.sebi.gov.in/legal/circulars/jul-2024/charges-levied-by-market-infrastructure-institutions-true-to-label_84506.html"
+    ]
+  },
+  "email": {
+    "subject": "Weekly Product Pulse + Customer Clarification — 2026-12-23",
+    "body": "Hi team,\n\nHere is this week's product pulse and a reusable explanation for support.\n\n=== WEEKLY PRODUCT PULSE ===\nWeekly Product Pulse | week ending 22 Dec 2026\nSource: 703 low-rated Groww reviews, last 10 weeks.\n\nTop themes\n1. App crashes and slowness (29%): App crashes and slowness cause trade failures and frustration\n2. High hidden fees (20%): High hidden fees lead to perceived scams and unexpected charges\n3. Order execution & withdrawals (19%): Order execution delays and slow withdrawals hurt cash flow\n\nUser voices\n- \"worst app... i thought my mobile was slow.. actually this app is slow for trading..\" (1 star)\n- \"brokerage charges are too high as compared to others.....\" (2 star)\n- \"The Groww app manipulates stock prices and trade execution, and also restricts or controls user activity during critical moments.\" (1 star)\n\nKey observation: Fee confusion persists, with 22 reviews citing unclear brokerage and other charges before trade confirmation.\n\nActions\n1. Audit trade confirmation UI for transparent fee disclosure\n2. Prioritize performance fixes to reduce crashes and latency\n3. Improve order routing and withdrawal processing times\n\n=== CUSTOMER CLARIFICATION (reusable support snippet) ===\nBrokerage and other charges on each trade: what each charge means\n- Brokerage is the lower of ₹20 or 0.1% of trade value per order, with a minimum charge of ₹5.\n- When selling shares, DP charges are ₹3.50 (depository) plus ₹16.50 (platform) for males and ₹3.25 plus ₹16.50 for females, plus GST; the platform fee is waived for sell values under ₹100.\n- Regulatory and statutory charges include STT 0.1% on delivery trades, 0.025% on intraday sells, stamp duty 0.015% on delivery buys, and SEBI turnover charge 0.0001% of trade value.\n- GST of 18% is applied on all charges, including brokerage, DP charges, and regulatory fees.\n- SEBI guidelines cap brokerage for equity delivery trades at 2.5% of the trade value.\n- Charges recovered from end clients must be received by the market infrastructure institution in the same amount (True to Label principle).\n\nOfficial sources:\n  Groww Help: What are the different charges mentioned in the report?: https://groww.in/help/stocks,-f&o,-ipo-&-mtf/discoverable/what-are-the-different-charges-mentioned-in-the-report\n  SEBI circular: Charges levied by Market Infrastructure Institutions - True to Label (1 Jul 2024): https://www.sebi.gov.in/legal/circulars/jul-2024/charges-levied-by-market-infrastructure-institutions-true-to-label_84506.html\nLast checked: 2026-12-23\n\nThis is a draft. It has not been sent.\n"
+  }
+}

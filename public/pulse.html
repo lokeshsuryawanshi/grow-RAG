@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weekly Pulse · Fund FAQ</title>
+<meta name="description" content="Weekly product pulse built from public Groww app reviews: top themes, a fee users misunderstand, a support explainer, and an approval step before anything is saved or drafted.">
+<meta name="theme-color" content="#F6F8FA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='9' fill='%2300775F'/%3E%3Cpath d='M9 15.5l4 4 8-9' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme-v2"); } catch (e) {}
+    document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
+  })();
+</script>
+<link rel="stylesheet" href="/style.css?v=11">
+<link rel="stylesheet" href="/pulse.css?v=1">
+</head>
+<body class="pulse-page">
+<div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span></div>
+<a class="skip" href="#approval">Skip to the approval step</a>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Fund FAQ, home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="var(--accent)"/><path d="M9 15.5l4 4 8-9" stroke="var(--on-accent)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="wm">Fund <em>FAQ</em></span>
+  </a>
+  <nav class="nav" aria-label="Pages">
+    <a class="btn-text" href="/">Ask the assistant</a>
+    <button id="theme" class="icon-btn" type="button" aria-label="Switch to dark theme">
+      <svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></svg>
+      <svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main" class="wrap pulse">
+  <p class="eyebrow">Weekly Product Pulse · Groww app reviews</p>
+  <h1 id="title" class="ph">Loading this week's pulse…</h1>
+  <p id="lede" class="lede"></p>
+
+  <ol class="flow" aria-label="How this works">
+    <li><b>1</b> Reviews</li><li><b>2</b> Themes</li><li><b>3</b> Pulse and fee explainer</li><li class="gate"><b>4</b> Your approval</li><li><b>5</b> Notes and email draft</li>
+  </ol>
+
+  <div id="error" class="notice" role="alert" hidden></div>
+
+  <section id="themes" class="block" aria-labelledby="h-themes" hidden>
+    <h2 id="h-themes">What low-rated reviews are about</h2>
+    <p id="stats" class="sub"></p>
+    <ul id="themeList" class="themes"></ul>
+    <h3>In their words</h3>
+    <div id="quotes" class="quotes"></div>
+  </section>
+
+  <section id="fee" class="block" aria-labelledby="h-fee" hidden>
+    <h2 id="h-fee">The charge users don't understand</h2>
+    <div class="card soft feecard">
+      <p class="feename" id="feeName"></p>
+      <p id="feeSummary" class="feesum"></p>
+      <p id="feeStats" class="sub"></p>
+      <div id="feeQuotes" class="quotes tight"></div>
+      <details class="how"><summary>How it was chosen</summary><p class="sub">Each review that mentions a fee is placed in one fee group. A review counts as <em>confused</em> when it is rated 1 to 3 stars and talks about hidden, unexpected, unclear or not-shown charges. "Too expensive" on its own does not count.</p><table id="feeTable"><thead><tr><th>Fee group</th><th>Mentions</th><th>Rated 1 to 3</th><th>Confused</th></tr></thead><tbody></tbody></table></details>
+    </div>
+  </section>
+
+  <section id="outputs" class="block two" aria-label="Generated outputs" hidden>
+    <article class="card" aria-labelledby="h-pulse">
+      <div class="head"><h2 id="h-pulse">Weekly product pulse</h2><span id="words" class="chip"></span></div>
+      <pre id="pulse" class="note"></pre>
+    </article>
+    <article class="card" aria-labelledby="h-expl">
+      <div class="head"><h2 id="h-expl">Fee explainer</h2><button id="copy" class="btn-text" type="button">Copy snippet</button></div>
+      <p id="explTitle" class="feename"></p>
+      <ul id="bullets" class="bullets"></ul>
+      <ul id="links" class="links"></ul>
+      <p id="checked" class="checked"></p>
+    </article>
+  </section>
+
+  <section id="approval" class="block gatebox" aria-labelledby="h-approval" hidden>
+    <h2 id="h-approval">Approval required</h2>
+    <p class="sub" id="gateLead">Nothing has been saved or drafted yet. Approving runs two actions through an MCP server. The email is created as a draft and is never sent.</p>
+    <div id="actions" class="actions"></div>
+    <div class="decide">
+      <label class="check"><input id="reviewed" type="checkbox"> <span>I have read the pulse, the explanation and both previews above.</span></label>
+      <label id="keyRow" class="keyrow" hidden><span>Approver key</span><input id="approverKey" type="password" autocomplete="off"></label>
+      <div class="btns">
+        <button id="approve" class="btn primary" type="button" disabled>Approve and run</button>
+        <button id="reject" class="btn" type="button">Reject</button>
+      </div>
+    </div>
+    <div id="result" class="result" role="status" aria-live="polite"></div>
+  </section>
+
+  <p class="foot-note">Unofficial analysis of public reviews. Reviewer names are not collected. Fee facts come only from the official sources linked in the explainer.</p>
+</main>
+
+<script src="/pulse.js?v=1" defer></script>
+</body>
+</html>
